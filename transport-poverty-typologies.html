@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neighbourhoods in 30 cities fall into a handful of types: what that means for transport poverty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f2f6f7; --surface:#ffffff; --ink:#0f2229; --muted:#526872; --line:#d0dbdf; --soft:#e3ebee;
+  --c0:#cc79a7; --c1:#e69f00; --c3:#56b4e9; --c4:#009e73; --c5:#0072b2; --c6:#d55e00;
+  --font:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1a1f; --surface:#15252c; --ink:#e9f1f3; --muted:#93aab3; --line:#2a3f48; --soft:#1d323b;
+    --c5:#3a9ad9;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1a1f; --surface:#15252c; --ink:#e9f1f3; --muted:#93aab3; --line:#2a3f48; --soft:#1d323b;
+  --c5:#3a9ad9;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1.08rem;line-height:1.65}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{line-height:1.08;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(2.3rem,6.6vw,4.2rem);font-weight:800}
+h2{font-size:clamp(1.6rem,4.2vw,2.2rem);font-weight:800;margin-bottom:.6rem}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0 0 1.1em}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--c5);outline-offset:2px}
+.meta{color:var(--muted);font-size:.95rem;margin-bottom:1.2rem}
+.lede{font-size:1.25rem;color:var(--muted);max-width:38rem;margin-top:1.2rem}
+header{padding:3.5rem 0 2rem}
+
+/* waffle */
+.waffle-box{margin-top:2rem}
+.waffle{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;max-width:34rem}
+.waffle button{aspect-ratio:1;border:0;border-radius:3px;padding:0;transition:transform .15s,opacity .2s}
+.waffle button:hover{transform:scale(1.25)}
+.waffle.dim button:not(.sel){opacity:.22}
+.wcap{min-height:3.2rem;margin-top:.9rem;font-size:1rem;color:var(--muted);max-width:34rem}
+.wcap b{color:var(--ink)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:1.8rem 0 1rem}
+.stat{background:var(--surface);padding:.9rem 1rem}
+.stat b{display:block;font-size:1.9rem;line-height:1;letter-spacing:-.03em}
+.stat span{display:block;font-size:.88rem;color:var(--muted);margin-top:.3rem;line-height:1.3}
+
+section{padding:3rem 0 .5rem}
+.kicker{font-weight:700;color:var(--muted);font-size:.95rem;margin-bottom:.4rem}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.2rem;margin:1.5rem 0}
+.cap{color:var(--muted);font-size:.88rem;line-height:1.4;margin:.9rem 0 0}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:.5rem 0;padding:0}
+summary{cursor:pointer;padding:.8rem 1rem;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:500;color:var(--muted);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details div{padding:0 1rem 1rem;color:var(--muted);font-size:1rem}
+details div b{color:var(--ink)}
+
+.steps{display:grid;gap:.8rem;margin:1.2rem 0}
+.step{display:grid;grid-template-columns:2.2rem 1fr;gap:.9rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem}
+.step .n{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800}
+.step p{margin:.2rem 0 0;color:var(--muted);font-size:1rem}
+
+/* explorer */
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.tab{display:flex;align-items:center;gap:.45rem;border:2px solid var(--line);background:transparent;border-radius:999px;padding:.4rem .85rem;font-weight:700;font-size:.95rem}
+.tab i{width:.85rem;height:.85rem;border-radius:50%;display:inline-block}
+.tab[aria-pressed="true"]{border-color:var(--ink);background:var(--soft)}
+.ex h3{font-size:1.5rem;margin-bottom:.4rem}
+.ex .desc{color:var(--muted);margin-bottom:1.2rem}
+.blk{margin-top:1.3rem}
+.blk h4{margin:0 0 .5rem;font-size:.95rem}
+.crow{display:grid;grid-template-columns:6.5rem 1fr 4.6rem;gap:.6rem;align-items:center;font-size:.92rem;padding:.2rem 0}
+.crow .b{height:12px;border-radius:3px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.crow .n{text-align:right;color:var(--muted)}
+.gauge{position:relative;height:10px;background:var(--soft);border-radius:5px;margin:1.6rem 0 .4rem}
+.gauge .dot{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;transform:translate(-50%,-50%);border:3px solid var(--surface);transition:left .5s}
+.gauge .avg{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--muted);opacity:.7}
+.gl{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+.gv{font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.take{margin-top:1.3rem;padding:.9rem 1rem;border-radius:10px;background:var(--soft);font-size:1rem}
+.take b{display:block;margin-bottom:.15rem}
+
+.mixbar{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:.6rem 0 .8rem;background:var(--soft)}
+.mixbar div{transition:width .5s;min-width:0}
+.mixlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.3rem 1rem;font-size:.92rem}
+.mixlist span{display:flex;align-items:center;gap:.45rem}
+.mixlist i{width:.8rem;height:.8rem;border-radius:2px;flex:none}
+.mixlist em{margin-left:auto;font-style:normal;font-weight:700}
+
+svg.sc{width:100%;height:auto;display:block}
+svg.sc text{font-family:var(--font);fill:var(--muted);font-size:11px}
+svg.sc .lab{fill:var(--ink);font-weight:700;font-size:12px}
+svg.sc circle{cursor:pointer;transition:opacity .2s,stroke-width .2s}
+svg.sc.dim circle:not(.sel){opacity:.3}
+svg.sc line{stroke:var(--line)}
+
+.callout{border-left:6px solid var(--c5);padding:.1rem 0 .1rem 1.1rem;margin:1.5rem 0}
+.callout ul{margin:.3rem 0;padding-left:1.1rem}
+.callout li{margin-bottom:.5rem}
+.cta{background:var(--ink);color:var(--bg);border-radius:16px;padding:2rem 1.5rem;margin:3rem 0 4rem}
+.cta h2{margin-bottom:.8rem}
+.cta a.btn{display:inline-block;background:var(--c1);color:#0f2229;font-weight:800;padding:.8rem 1.3rem;border-radius:10px;text-decoration:none;margin-top:.4rem}
+.cta small{display:block;margin-top:1.2rem;opacity:.75;font-size:.9rem;line-height:1.4}
+@media (max-width:540px){
+  body{font-size:1.03rem}
+  .two{grid-template-columns:1fr}
+  .crow{grid-template-columns:5.2rem 1fr 4.2rem}
+  .waffle{gap:3px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="meta">Research explained &middot; Kamoun, Duran-Rodas &amp; Abouelela, Technical University of Munich &middot; TRAconference 2026 proceedings</div>
+    <h1>Neighbourhoods in 30 cities fall into just a few types</h1>
+    <p class="lede">Some places are close to everything. Others are close to nothing. Researchers grouped 2,600 neighbourhoods from Bangkok to Berlin using open data, without telling the algorithm which city each one belonged to. Six recurring types emerged. Each square below is roughly 1% of them.</p>
+
+    <div class="waffle-box">
+      <div class="waffle" id="waffle" role="group" aria-label="Share of neighbourhoods by type"></div>
+      <div class="wcap" id="wcap" aria-live="polite">Tap a square to see what that type looks like.</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="stats" aria-label="Key numbers">
+  <div class="stat"><b>30</b><span>major cities on 5 continents</span></div>
+  <div class="stat"><b>2,602</b><span>administrative zones analysed</span></div>
+  <div class="stat"><b>6</b><span>indicators per zone</span></div>
+  <div class="stat"><b>7</b><span>clusters found, 6 usable types</span></div>
+</div>
+
+<section>
+  <div class="kicker">Why it matters</div>
+  <h2>Transport poverty is about place as well as people</h2>
+  <p>By 2050, 68% of humanity is projected to live in cities. UN goals call for inclusive cities, yet only about half of urban residents live within a reasonable distance of public transport. The authors define <strong>transport poverty</strong> as the overlap of social vulnerability and transport disadvantage.</p>
+  <p>Studies usually assess inequity inside one city, or compare countries through surveys. To the authors&rsquo; knowledge, nobody had applied a data-driven method worldwide to classify districts. Their hypothesis: <strong>the same kinds of neighbourhood recur across cities, whatever the country.</strong> If true, cities with a similar neighbourhood type could learn from each other&rsquo;s policies.</p>
+</section>
+
+<section>
+  <div class="kicker">The method</div>
+  <h2>Six measurements, one question</h2>
+  <p>Every zone is scored on the &ldquo;5Ds&rdquo; of the built environment, a well-known framework for how urban form shapes travel. Open each one to see how it was measured.</p>
+  <details><summary>Density</summary><div>Two indicators: <b>population per built-up area</b> (so empty farmland doesn&rsquo;t dilute the number) and <b>amenities per thousand inhabitants</b>, which shows how many places there are for the people who live there.</div></details>
+  <details><summary>Diversity</summary><div>The variety of shops and amenities, measured with <b>Shannon entropy</b>. It is 0 if everything belongs to one category and rises as categories are more evenly mixed.</div></details>
+  <details><summary>Design</summary><div><b>Street intersections per thousand inhabitants.</b> Higher means a better-connected network with fewer detours.</div></details>
+  <details><summary>Destination accessibility</summary><div>The <b>share of the zone within a 500 m walk</b> of basic needs, calculated on the OpenStreetMap road network (motorways excluded).</div></details>
+  <details><summary>Distance to transit</summary><div>The <b>share of the zone within a 500 m walk</b> of a public transport stop, using the same walking network.</div></details>
+
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><h3>Compute the indicators</h3><p>Open data only: OpenStreetMap (amenities, stops, zone boundaries), a 1 km population grid, and a 100 m built-up surface map.</p></div></div>
+    <div class="step"><div class="n">2</div><div><h3>Cluster blind to location</h3><p>K-means suggests how many groups exist, then a Gaussian Mixture Model refines them, because real neighbourhood types aren&rsquo;t equally common. Each zone is weighted so that cities with many zones don&rsquo;t dominate.</p></div></div>
+    <div class="step"><div class="n">3</div><div><h3>Check for hidden inequality</h3><p>Afterwards, each type is compared on distance to the city centre and on NO&#8322; air pollution using Mann-Whitney tests. Neither was used to form the clusters.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">The results</div>
+  <h2>Meet the six neighbourhood types</h2>
+  <p>A seventh cluster held a single zone in Abidjan and was dropped as an outlier. Pick a type to see where it appears, how far from the centre it sits, and how polluted the air is.</p>
+  <div class="panel ex">
+    <div class="tabs" id="tabs" role="group" aria-label="Choose a neighbourhood type"></div>
+    <div id="ex"></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">A continental lens</div>
+  <h2>Every continent has a different mix</h2>
+  <p>Choose a continent to see how its zones split across the types. Asia is dominated by types 3 and 1 and is the only home of dense type 0, Europe leans heavily toward the accessible types 6 and 5, and South America&rsquo;s mix resembles Asia&rsquo;s.</p>
+  <div class="panel">
+    <div class="tabs" id="ctabs" role="group" aria-label="Choose a continent"></div>
+    <div class="mixbar" id="mix" role="img" aria-label="Cluster mix"></div>
+    <div class="mixlist" id="mixlist"></div>
+    <p class="cap" id="mixcap"></p>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">The trade-off</div>
+  <h2>Access on one side, cleaner air on the other</h2>
+  <p>Types 5 and 6 have the best access to amenities and transit, and breathe air with roughly 15 ppb of NO&#8322;. Types 1 and 4 sit farther from the centre with poorer access, and enjoy cleaner air (11 and 8 ppb). The dense type 0 combines the shortest distance to the centre with the worst pollution, 28.7 ppb.</p>
+  <div class="panel">
+    <svg class="sc" id="sc" viewBox="0 0 600 380" role="img" aria-label="Scatter plot: distance to city centre versus NO2 concentration for each neighbourhood type"></svg>
+    <p class="cap">Average normalised distance to the city centre (0 = centre, 1 = farthest) against average NO&#8322; (ppb). Bubble size shows the number of zones. Values from the chapter&rsquo;s Table 3. Statistical tests found differences between all types on both measures, except NO&#8322; between types 5 and 6.</p>
+  </div>
+  <p>The authors read this as a spatial imbalance: peripheral areas carry the accessibility disadvantage, while central areas carry the environmental burden. They note that residents of less accessible areas may rely more on motorised transport, which could add to emissions in the centre. That is a hypothesis, not something the study measured.</p>
+</section>
+
+<section>
+  <div class="kicker">In the field</div>
+  <h2>Do the types match real cities?</h2>
+  <p>Although the clustering never saw a map, the results follow each city&rsquo;s geography.</p>
+  <div class="panel">
+    <div class="tabs" id="citytabs" role="group" aria-label="Choose a city"></div>
+    <div id="city"></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">What it could change</div>
+  <h2>From typologies to targeted policy</h2>
+  <p>If neighbourhoods of the same type face the same problems, interventions can be matched to types rather than invented city by city.</p>
+  <div class="callout">
+    <ul>
+      <li><strong>Types 1 and 4</strong> could be prioritised for public transport expansion and better access to basic services.</li>
+      <li><strong>Types 5 and 6</strong> could benefit from low-emission zones and traffic reduction to limit exposure to pollution.</li>
+      <li><strong>Policy learning:</strong> structurally similar neighbourhoods in different cities can compare what worked. The authors propose that new cities could later be classified with supervised learning.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:2rem">Read with care</h3>
+  <div class="callout">
+    <ul>
+      <li>All data are open and unverified. OpenStreetMap quality varies by city, and type 0&rsquo;s low transit access is probably a data problem.</li>
+      <li>Asia contributes 8 of 30 cities but 1,181 of the zones, since boundary detail varies by region. Weights and per-population indicators mitigate this.</li>
+      <li>Population data are from 2011 and NO&#8322; from 2019, and the 1 km population grid was projected onto neighbourhoods.</li>
+      <li>The chapter&rsquo;s own labels and text differ for type 3 (&ldquo;low accessibility to all&rdquo; versus dense with good basic-needs access but limited transit), so read that type cautiously.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>Want the full analysis?</h2>
+  <p>The chapter has the complete indicator statistics, the radar profile of every cluster, city maps, and the full list of 30 cities.</p>
+  <a class="btn" href="https://doi.org/10.1007/978-3-032-37192-8_103" target="_blank" rel="noopener">Read the full chapter</a>
+  <small>Kamoun, C., Duran-Rodas, D., &amp; Abouelela, M. (2027). Exploring Transport Poverty Globally: A Typology-Based Framework Across 30 Cities. In <em>TRAconference 2026</em>, LNMOB, pp. 1&ndash;9. Springer. Open access (CC BY 4.0). This post is an independent summary based on the author-proof version; figures may differ slightly from the final publication.</small>
+</div>
+
+</main>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var order=[0,1,3,4,5,6];
+  var C={
+    0:{name:'High density',col:'var(--c0)',n:116,share:4,dist:.08,no2:28.65,cont:[0,114,0,0,2],
+       desc:'Very dense zones, found mostly around the centres of Asian cities. Amenities are close by, but density exposes residents to the highest NO\u2082 of any type. Its poor showing on public transport is probably an artefact of the data, say the authors.',
+       take:'The chapter doesn\u2019t single out interventions for this type. Its pollution exposure is the standout finding.'},
+    1:{name:'Low public transport',col:'var(--c1)',n:791,share:30,dist:.41,no2:11.11,cont:[70,407,103,25,186],
+       desc:'Similar in population density to type 6, but with weaker access to services and public transport. In Algiers, it covers the interior, far from the coast.',
+       take:'Candidate for public transport expansion or improved access to basic services.'},
+    3:{name:'Low accessibility to all',col:'var(--c3)',n:980,share:38,dist:.32,no2:17.06,cont:[37,496,84,15,348],
+       desc:'The largest type, present on every continent. The chapter\u2019s table labels it low accessibility to all, while its text describes dense zones with good access to basic needs but limited public transport.',
+       take:'The chapter doesn\u2019t single out interventions for this type. Its description is ambiguous in the source.'},
+    4:{name:'Low density',col:'var(--c4)',n:151,share:6,dist:.48,no2:7.72,cont:[4,68,25,16,38],
+       desc:'Low density with limited access to amenities, and little variety among them. The farthest from the centre, with the cleanest air. In Ho Chi Minh City it matches the natural southern areas.',
+       take:'Candidate for public transport expansion or improved access to basic services.'},
+    5:{name:'High accessibility, low density',col:'var(--c5)',n:74,share:3,dist:.18,no2:15.47,cont:[0,0,68,0,6],
+       desc:'Few residents per hectare, yet high access to transit and amenities, with many amenities per person. Almost exclusive to Europe (68 of its 74 zones). In Budapest it forms the core around the river.',
+       take:'Candidate for low-emission zones and traffic reduction to limit pollution exposure.'},
+    6:{name:'High accessibility, high density',col:'var(--c6)',n:487,share:19,dist:.36,no2:15.27,cont:[10,96,236,2,143],
+       desc:'Good access to services and transit, with generally better street design than type 1 at similar density. In Algiers it rings the city centre and coast.',
+       take:'Candidate for low-emission zones and traffic reduction to limit pollution exposure.'}
+  };
+  var CONT=['Africa','Asia','Europe','North America','South America'];
+
+  /* waffle */
+  var wf=$('#waffle'),sel=null,cells=[];
+  order.forEach(function(k){
+    for(var i=0;i<C[k].share;i++){
+      var b=document.createElement('button');
+      b.style.background=C[k].col;b.dataset.k=k;
+      b.setAttribute('aria-label','Type '+k+': '+C[k].name);
+      wf.appendChild(b);cells.push(b);
+    }
+  });
+  function pickW(k){
+    wf.classList.toggle('dim',k!==null);
+    cells.forEach(function(c){c.classList.toggle('sel',+c.dataset.k===k)});
+    if(k===null){return}
+    $('#wcap').innerHTML='<b>Type '+k+': '+C[k].name+'.</b> '+C[k].desc.split('. ')[0]+'.';
+  }
+  wf.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    var k=+b.dataset.k;pickW(k);pickEx(k);
+  });
+
+  /* explorer */
+  var tabs=$('#tabs');
+  order.forEach(function(k){
+    var t=document.createElement('button');t.className='tab';t.dataset.k=k;t.setAttribute('aria-pressed','false');
+    t.innerHTML='<i style="background:'+C[k].col+'"></i>Type '+k;
+    t.addEventListener('click',function(){pickEx(k);pickW(k)});
+    tabs.appendChild(t);
+  });
+  function gauge(v,max,fmt,col,avg){
+    return '<div class="gauge"><div class="dot" style="left:'+(v/max*100)+'%;background:'+col+'"></div>'+(avg!=null?'<div class="avg" style="left:'+(avg/max*100)+'%"></div>':'')+'</div><div class="gl"><span>'+fmt[0]+'</span><span>'+fmt[1]+'</span></div>';
+  }
+  function pickEx(k){
+    tabs.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-pressed',String(+t.dataset.k===k))});
+    var d=C[k],tot=d.cont.reduce(function(a,b){return a+b},0),h='';
+    h+='<h3>Type '+k+': '+d.name+'</h3><p class="desc">'+d.desc+'</p>';
+    h+='<div class="blk"><h4>Where its '+tot+' zones are</h4>';
+    d.cont.forEach(function(n,i){
+      var p=n/tot*100;
+      h+='<div class="crow"><span>'+CONT[i]+'</span><div><div class="b" style="width:'+p+'%;background:'+d.col+'"></div></div><span class="n">'+n+' ('+Math.round(p)+'%)</span></div>';
+    });
+    h+='</div><div class="two blk"><div><h4>Distance to city centre</h4><div class="gv">'+d.dist.toFixed(2)+'</div>'+gauge(d.dist,.6,['centre','farther out'],d.col)+'</div>';
+    h+='<div><h4>NO\u2082 concentration</h4><div class="gv">'+d.no2.toFixed(1)+' ppb</div>'+gauge(d.no2,30,['cleaner','more polluted'],d.col)+'</div></div>';
+    h+='<div class="take"><b>What it suggests</b>'+d.take+'</div>';
+    $('#ex').innerHTML=h;
+    hl(k);
+  }
+
+  /* continent mix */
+  var ct=$('#ctabs');
+  CONT.forEach(function(c,i){
+    var t=document.createElement('button');t.className='tab';t.setAttribute('aria-pressed','false');t.textContent=c;
+    t.addEventListener('click',function(){pickC(i)});ct.appendChild(t);
+  });
+  var cities=[5,8,6,3,8];
+  function pickC(i){
+    ct.querySelectorAll('.tab').forEach(function(t,j){t.setAttribute('aria-pressed',String(i===j))});
+    var tot=0;order.forEach(function(k){tot+=C[k].cont[i]});
+    var mb='',ml='';
+    order.forEach(function(k){
+      var n=C[k].cont[i],p=n/tot*100;
+      mb+='<div style="width:'+p+'%;background:'+C[k].col+'" title="Type '+k+': '+n+' zones"></div>';
+      ml+='<span><i style="background:'+C[k].col+'"></i>Type '+k+'<em>'+Math.round(p)+'%</em></span>';
+    });
+    $('#mix').innerHTML=mb;$('#mixlist').innerHTML=ml;
+    $('#mixcap').textContent=CONT[i]+': '+tot+' zones (cluster counts from the chapter\u2019s Table 2, which sum to 2,600 versus 2,602 stated in the text).';
+  }
+
+  /* scatter */
+  var sc=$('#sc'),W=600,H=380,m={l:50,r:20,t:20,b:46};
+  function X(v){return m.l+v/.6*(W-m.l-m.r)}
+  function Y(v){return H-m.b-v/32*(H-m.t-m.b)}
+  function drawSc(){
+    var s='';
+    [0,10,20,30].forEach(function(v){s+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text x="'+(m.l-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>'});
+    [0,.2,.4,.6].forEach(function(v){s+='<text x="'+X(v)+'" y="'+(H-m.b+18)+'" text-anchor="middle">'+v.toFixed(1)+'</text>'});
+    s+='<text x="'+((W+m.l)/2)+'" y="'+(H-6)+'" text-anchor="middle">Distance to city centre (0 = centre)</text>';
+    s+='<text transform="rotate(-90)" x="'+(-H/2+10)+'" y="14" text-anchor="middle">NO\u2082 (ppb)</text>';
+    order.forEach(function(k){
+      var d=C[k],r=8+Math.sqrt(d.n)*.75;
+      s+='<circle data-k="'+k+'" cx="'+X(d.dist)+'" cy="'+Y(d.no2)+'" r="'+r+'" fill="'+d.col+'" fill-opacity=".85" stroke="var(--ink)" stroke-width="0" tabindex="0" role="button" aria-label="Type '+k+': distance '+d.dist+', NO2 '+d.no2+' ppb"><title>Type '+k+': '+d.name+' ('+d.n+' zones)</title></circle>';
+      s+='<text class="lab" x="'+X(d.dist)+'" y="'+(Y(d.no2)+4)+'" text-anchor="middle" style="pointer-events:none;fill:#fff">'+k+'</text>';
+    });
+    sc.innerHTML=s;
+    sc.addEventListener('click',function(e){var c=e.target.closest('circle');if(c){var k=+c.dataset.k;pickEx(k);pickW(k)}});
+    sc.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){var c=e.target.closest('circle');if(c){e.preventDefault();var k=+c.dataset.k;pickEx(k);pickW(k)}}});
+  }
+  function hl(k){
+    sc.classList.add('dim');
+    sc.querySelectorAll('circle').forEach(function(c){var on=+c.dataset.k===k;c.classList.toggle('sel',on);c.setAttribute('stroke-width',on?3:0)});
+  }
+  drawSc();
+
+  /* cities */
+  var CITY={
+    'Budapest':'The types roughly follow the river that runs north\u2013south through the city. Type 5, with the highest access to amenities and transit, forms the core, and the other types spread outward from it.',
+    'Ho Chi Minh City':'Type 0 forms a very dense area near the centre, with one zone of type 1 (lower density) explained by the airport. The south is mostly natural land, which shows up as type 4, except for a tourist strip at the extreme south.',
+    'Algiers':'The coast shows up clearly: type 6 (good access to amenities) surrounds the centre, type 3 (dense) stretches along the shoreline, and type 1, with low access, covers the interior.'
+  };
+  var ctt=$('#citytabs');
+  Object.keys(CITY).forEach(function(n){
+    var t=document.createElement('button');t.className='tab';t.setAttribute('aria-pressed','false');t.textContent=n;
+    t.addEventListener('click',function(){
+      ctt.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-pressed',String(x===t))});
+      $('#city').innerHTML='<p style="margin:0">'+CITY[n]+'</p><p class="cap">Based on the chapter\u2019s Figure 3 maps. Open the full chapter to see them.</p>';
+    });
+    ctt.appendChild(t);
+  });
+  ctt.firstChild.click();
+
+  pickEx(1);pickC(2);
+})();
+</script>
+</body>
+</html>

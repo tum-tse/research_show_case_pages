@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Carsharing Mind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#F3F6F7; --paper:#FFFFFF; --ink:#13202A; --muted:#566874; --line:#D5DEE3; --soft:#E7EEF1;
+  --km:#1A63C7; --km-soft:#DCE8F8; --min:#C77700; --min-soft:#F7E8CF; --none:#8A98A2;
+  --pos:#1E7F5C; --neg:#B4412F;
+  --display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body:"Literata", Georgia, "Times New Roman", serif;
+  --mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0F161B; --paper:#172129; --ink:#E6EDF1; --muted:#9AAAB5; --line:#2A3843; --soft:#1E2A33;
+    --km:#6FA6F2; --km-soft:#1B2F4A; --min:#F0A53A; --min-soft:#3A2C14; --none:#7C8B96;
+    --pos:#5CC79C; --neg:#EE8672;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0F161B; --paper:#172129; --ink:#E6EDF1; --muted:#9AAAB5; --line:#2A3843; --soft:#1E2A33;
+  --km:#6FA6F2; --km-soft:#1B2F4A; --min:#F0A53A; --min-soft:#3A2C14; --none:#7C8B96;
+  --pos:#5CC79C; --neg:#EE8672;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.65;padding-inline:16px;padding-block:0 64px}
+.wrap{max-width:1000px;margin:0 auto}
+.col{max-width:680px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.6rem,3.2vw,2.1rem);font-weight:700;margin-top:72px;margin-bottom:14px}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0 0 1.1em}
+a{color:var(--km)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* hero */
+.hero{padding-block:56px 20px}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;letter-spacing:-.02em;margin-top:14px;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--km)}
+.hero h1 .b{color:var(--min)}
+.dek{font-size:1.2rem;color:var(--muted);max-width:40rem;margin-top:18px}
+.byline{font-family:var(--display);font-size:.95rem;margin-top:22px;color:var(--ink)}
+.byline span{color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.facts div{display:flex;flex-direction:column}
+.facts b{font-family:var(--mono);font-size:1.35rem;font-weight:600}
+.facts small{font-family:var(--display);font-size:.8rem;color:var(--muted)}
+
+/* ticket-like instrument panel */
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px;margin:28px 0 12px}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.note{font-family:var(--display);font-size:.8rem;color:var(--muted);line-height:1.45}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+
+/* toggles */
+.opts{display:flex;flex-direction:column;gap:8px}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--display);font-size:.93rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg);user-select:none}
+.tg input{position:absolute;opacity:0;pointer-events:none}
+.tg .sw{flex:none;width:34px;height:20px;border-radius:10px;background:var(--line);position:relative;transition:background .15s}
+.tg .sw::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--paper);transition:transform .15s}
+.tg input:checked + .sw{background:var(--km)}
+.tg input:checked + .sw::after{transform:translateX(14px)}
+.tg:focus-within{outline:2px solid var(--km);outline-offset:2px}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{font-family:var(--display);font-size:.85rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--km);outline-offset:2px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--display);font-size:.93rem;padding:6px 0}
+input[type=range]{width:100%;accent-color:var(--km)}
+.slider{font-family:var(--display);font-size:.9rem;display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.slider .top{display:flex;justify-content:space-between}
+
+/* gauge */
+.gauge{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.big{font-family:var(--mono);font-size:clamp(3rem,9vw,4.6rem);font-weight:600;line-height:1;color:var(--km)}
+.meter{width:100%;height:12px;background:var(--soft);border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--km);border-radius:6px;transition:width .35s ease}
+.contribs{margin-top:18px;display:flex;flex-direction:column;gap:5px;width:100%}
+.cb{display:grid;grid-template-columns:minmax(0,9.5rem) 1fr 3.2rem;align-items:center;gap:8px;font-family:var(--display);font-size:.82rem}
+.cb .track{position:relative;height:10px}
+.cb .track::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line)}
+.cb .bar{position:absolute;top:0;height:10px;border-radius:3px}
+.cb .v{font-family:var(--mono);text-align:right;font-size:.78rem}
+
+/* bars */
+.bars{display:flex;flex-direction:column;gap:10px}
+.hb{display:grid;grid-template-columns:minmax(0,11rem) 1fr;gap:12px;align-items:center;font-family:var(--display);font-size:.9rem}
+.hb .t{height:22px;background:var(--soft);border-radius:4px;position:relative;overflow:hidden}
+.hb .t i{position:absolute;left:0;top:0;bottom:0;background:var(--km);border-radius:4px;transition:width .4s ease}
+.hb .t span{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:.78rem}
+@media (max-width:520px){.hb{grid-template-columns:1fr;gap:4px}.cb{grid-template-columns:minmax(0,7rem) 1fr 2.8rem}}
+
+.stack{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:6px 0 14px}
+.stack div{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.78rem;color:#fff;transition:flex .4s ease;min-width:0;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--display);font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* operators */
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:640px){.ops{grid-template-columns:1fr}}
+.op{border-radius:12px;padding:16px;border:1px solid var(--line)}
+.op.a{background:var(--km-soft)}
+.op.b{background:var(--min-soft)}
+.op h3 small{display:block;font-family:var(--mono);font-size:.72rem;font-weight:400;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.stars{display:flex;gap:2px}
+.stars button{border:0;background:none;font-size:1.35rem;line-height:1;cursor:pointer;color:var(--line);padding:2px}
+.stars button.on{color:var(--min)}
+.op.a input[type=range]{accent-color:var(--km)}
+.op.b input[type=range]{accent-color:var(--min)}
+.share{display:flex;height:48px;border-radius:8px;overflow:hidden;margin-top:18px}
+.share div{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;color:#fff;font-size:.9rem;transition:flex .35s ease;min-width:0;overflow:hidden;white-space:nowrap}
+.persons{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-family:var(--display);font-size:.82rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 11px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* model cards */
+.models{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+@media (max-width:640px){.models{grid-template-columns:1fr}}
+.m{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px}
+.m h3{margin-bottom:4px}
+.m .q{font-family:var(--display);font-size:.85rem;color:var(--muted);margin-bottom:10px}
+.m ul{list-style:none;padding:0;margin:0;font-family:var(--display);font-size:.88rem;display:flex;flex-direction:column;gap:4px}
+.m li{display:flex;gap:8px}
+.m li b{font-family:var(--mono);width:1.1em;flex:none}
+.up b{color:var(--pos)} .dn b{color:var(--neg)}
+
+/* traits */
+.traits{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.trait{font-family:var(--display);font-size:.9rem;padding:6px 12px;border-radius:999px;border:1px dashed var(--line);color:var(--muted)}
+.trait.adv{border-style:solid;border-color:var(--km);color:var(--km);background:var(--km-soft)}
+.trait.org{border-style:solid;border-color:var(--min);color:var(--min);background:var(--min-soft)}
+
+.pull{font-family:var(--display);font-size:clamp(1.35rem,3vw,1.7rem);font-weight:700;line-height:1.25;border-left:4px solid var(--min);padding-left:18px;margin:36px 0}
+.cta{background:var(--ink);color:var(--bg);border-radius:16px;padding:32px 28px;margin-top:72px}
+.cta h2{margin-top:0;color:var(--bg)}
+.cta p{color:var(--bg);opacity:.85}
+.cta a.btn{display:inline-block;background:var(--min);color:#1b1205;font-family:var(--display);font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px;margin-top:6px}
+.cite{font-family:var(--mono);font-size:.78rem;opacity:.8;margin-top:18px;line-height:1.5;word-break:break-word}
+ol.imp{padding-left:1.2em} ol.imp li{margin-bottom:.6em}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="hero col" style="max-width:860px">
+  <div class="eyebrow">Transportation · 2024 · Munich survey</div>
+  <h1>Who picks up the <em>shared car</em>, and who <span class="b">pays by the minute?</span></h1>
+  <p class="dek">We asked more than a thousand young Munich residents how they travel, what kind of person they are, and which carsharing offer they would pick. Personality, habits and even an app's star rating turned out to matter.</p>
+  <p class="byline">Mohamed Abouelela, Christelle Al Haddad, Constantinos Antoniou <span>· Technical University of Munich</span></p>
+  <div class="facts">
+    <div><b>1,044</b><small>respondents aged ≤35</small></div>
+    <div><b>9,469</b><small>operator choices</small></div>
+    <div><b>4</b><small>hybrid choice models</small></div>
+    <div><b>11 km</b><small>test trip in Munich</small></div>
+  </div>
+</header>
+
+<article class="col">
+  <h2>A car when you need it, not when you don't</h2>
+  <p>Carsharing is an easy idea to like. Private cars sit parked around 90% of the time, and studies from North America and Europe link carsharing to fewer owned cars and 6–63% less driving among members. Munich has had free-floating cars on its streets since 2011, and around 2,100 of them by 2019.</p>
+  <p>Yet carsharing has also struggled. ShareNow left North America and several European cities in 2020. Most research on who uses it looks at age, income and gender. Much less is known about the <em>psychological</em> side: personality, travel habits, and how people feel about the app itself.</p>
+  <p>So we set out to answer two questions:</p>
+  <ol class="imp">
+    <li>How do people's psychological traits shape whether they know about, adopt, and switch to carsharing?</li>
+    <li>What makes someone choose one carsharing operator over another?</li>
+  </ol>
+
+  <h2>Start with you</h2>
+  <p>Our adoption model estimates how each characteristic shifts the odds that someone has used carsharing. Flip the switches below and watch the estimate move. The numbers are the paper's estimated coefficients (Table 5).</p>
+</article>
+
+<section class="panel" aria-labelledby="adopt-h">
+  <div class="panel-head">
+    <h3 id="adopt-h">Would the model call you a carsharing user?</h3>
+    <span class="note">Binary hybrid choice model · N = 1,044 · ρ² = 0.29</span>
+  </div>
+  <div class="grid2">
+    <div class="opts" id="adoptOpts">
+      <label class="tg">I know carsharing well<input type="checkbox" id="a_fam"><span class="sw"></span></label>
+      <label class="tg">I hold a German driving licence<input type="checkbox" id="a_lic" checked><span class="sw"></span></label>
+      <label class="tg">I work full time<input type="checkbox" id="a_ft"><span class="sw"></span></label>
+      <label class="tg">Income €2,000+ per month<input type="checkbox" id="a_inc"><span class="sw"></span></label>
+      <label class="tg">I own a bike or e-bike<input type="checkbox" id="a_bike" checked><span class="sw"></span></label>
+      <label class="tg">I have access to a car<input type="checkbox" id="a_car"><span class="sw"></span></label>
+      <label class="tg">I have a PT subscription ticket<input type="checkbox" id="a_pt" checked><span class="sw"></span></label>
+      <label class="tg">I live in a 1–2 person household<input type="checkbox" id="a_hh" checked><span class="sw"></span></label>
+      <div class="row"><span>Education</span>
+        <div class="seg" id="a_edu" role="group" aria-label="Education">
+          <button type="button" data-v="0" aria-pressed="false">Below uni</button>
+          <button type="button" data-v="0.49" aria-pressed="true">Bachelor</button>
+          <button type="button" data-v="0.60" aria-pressed="false">Master/PhD</button>
+        </div>
+      </div>
+      <div class="slider"><div class="top"><label for="a_adv">How adventurous are you?</label><span class="num" id="a_advv">average</span></div><input type="range" id="a_adv" min="-2" max="2" step="0.5" value="0"></div>
+      <div class="slider"><div class="top"><label for="a_mm">How often do you ride shared bikes or e-scooters?</label><span class="num" id="a_mmv">average</span></div><input type="range" id="a_mm" min="-2" max="2" step="0.5" value="0"></div>
+    </div>
+    <div class="gauge">
+      <span class="eyebrow">Estimated probability of adoption</span>
+      <div class="big" id="a_out">–</div>
+      <div class="meter"><i id="a_meter" style="width:0"></i></div>
+      <div class="contribs" id="a_contribs" aria-label="Contribution of each factor to the utility"></div>
+      <p class="note" style="margin-top:12px">Bars show each factor's push on the model's utility (right = more likely). Personality sliders are in standard deviations from the sample average. An illustration of the estimated model, not a personal prediction.</p>
+    </div>
+  </div>
+</section>
+
+<article class="col">
+  <p>Try switching on "I know carsharing well". It is the single biggest lever in the model (β = 2.03), larger than holding a driving licence (1.10) or having a master's degree (0.60). People who have a car, a public transport pass, or live in small households lean the other way.</p>
+
+  <div class="pull">Knowing about the service is the strongest predictor of using it. And using it is the strongest predictor of knowing about it.</div>
+
+  <h2>Users know. Non-users mostly don't.</h2>
+  <p>Only 4% of non-users said they were very familiar with carsharing, compared with 28% of users. A quarter of non-users had never heard of it at all.</p>
+</article>
+
+<section class="panel" aria-labelledby="fam-h">
+  <div class="panel-head">
+    <h3 id="fam-h">Familiarity with carsharing</h3>
+    <div class="seg" id="famSeg" role="group" aria-label="Group">
+      <button type="button" data-g="non" aria-pressed="true">Non-users</button>
+      <button type="button" data-g="user" aria-pressed="false">Users</button>
+    </div>
+  </div>
+  <div class="stack" id="famStack"></div>
+  <div class="legend" id="famLegend"></div>
+</section>
+
+<article class="col">
+  <h2>Two kinds of personality, one that matters</h2>
+  <p>Respondents rated themselves on 18 personality statements. A factor analysis grouped them into two profiles. We expected more, but the data showed two clear ones: the <strong style="color:var(--km)">adventurous</strong> and the <strong style="color:var(--min)">organized</strong>.</p>
+  <div class="traits" aria-label="Personality statements">
+    <span class="trait adv">Adventurous</span><span class="trait adv">Spontaneous</span><span class="trait adv">Risk taker</span><span class="trait adv">Likes being outdoors</span><span class="trait adv">Variety seeking</span>
+    <span class="trait org">Efficient</span><span class="trait org">Punctual</span>
+    <span class="trait">Optimist</span><span class="trait">Likes routines</span><span class="trait">Stays close to home</span><span class="trait">Likes being alone</span><span class="trait">Independent</span><span class="trait">Creative</span><span class="trait">Calm</span><span class="trait">Anxious</span><span class="trait">Likes being in charge</span><span class="trait">Participating</span><span class="trait">Lazy</span>
+  </div>
+  <p>The adventurous profile showed up in our models: adventurous people knew more about carsharing and leaned towards adopting it. That fits earlier work linking this personality to leisure travel, variety and a dislike of routine, the kind of freedom a shared car offers. Men and bike owners were more likely to score as adventurous. The organized profile did not show a significant effect.</p>
+
+  <h2>What the app is worth</h2>
+  <p>We asked how important seven features of a carsharing service are, on a 1–5 scale. Ease of use in the app came out clearly on top. The electric fleet came last.</p>
+</article>
+
+<section class="panel" aria-labelledby="feat-h">
+  <div class="panel-head">
+    <h3 id="feat-h">Importance of carsharing features</h3>
+    <div class="seg" id="featSeg" role="group" aria-label="Group">
+      <button type="button" data-g="0" aria-pressed="true">Users</button>
+      <button type="button" data-g="1" aria-pressed="false">Non-users</button>
+      <button type="button" data-g="2" aria-pressed="false">Women</button>
+      <button type="button" data-g="3" aria-pressed="false">Men</button>
+    </div>
+  </div>
+  <div class="bars" id="featBars"></div>
+  <p class="note" style="margin-top:14px">Mean rating, 1 = not important at all, 5 = very important (Table 10). Colour marks the two factors found: <span style="color:var(--km)">app-related</span> and <span style="color:var(--min)">physical offers</span>.</p>
+</section>
+
+<article class="col">
+  <p>The two app items formed their own factor, separate from the "physical" offers such as airport coverage, vehicle sizes or bundles. That split turned out to matter when people chose between operators.</p>
+
+  <h2>Per kilometre or per minute?</h2>
+  <p>In the stated-preference experiment, each respondent planned an 11 km leisure trip in Munich and chose between two operators. Operator A charges a fixed price per kilometre. Operator B charges per minute, so the cost depends on traffic: we showed a minimum, average and maximum. Each also had an app store rating and an electric or combustion car.</p>
+  <p>Below is the estimated choice model (Table 7). Change the offers and the traveller, and see how the predicted choices split.</p>
+</article>
+
+<section class="panel" aria-labelledby="op-h">
+  <div class="panel-head">
+    <h3 id="op-h">Operator choice simulator</h3>
+    <span class="note">Multinomial HCM · 9,469 choices · ρ² = 0.34</span>
+  </div>
+  <div class="ops">
+    <div class="op a">
+      <h3>Operator A<small>Pay per km · fixed price</small></h3>
+      <div class="slider"><div class="top"><label for="o_ca">Trip cost</label><span class="num" id="o_cav"></span></div><input type="range" id="o_ca" min="7.3" max="12.2" step="0.1" value="9.8"></div>
+      <div class="row"><span>App rating</span><div class="stars" id="o_ra" data-v="4"></div></div>
+      <label class="tg">Electric car<input type="checkbox" id="o_ea"><span class="sw"></span></label>
+    </div>
+    <div class="op b">
+      <h3>Operator B<small>Pay per minute · depends on traffic</small></h3>
+      <div class="slider"><div class="top"><label for="o_cb">Average trip cost</label><span class="num" id="o_cbv"></span></div><input type="range" id="o_cb" min="8.1" max="13.2" step="0.1" value="10.3"></div>
+      <div class="note num" id="o_range" style="margin-top:-2px"></div>
+      <div class="row"><span>App rating</span><div class="stars" id="o_rb" data-v="4"></div></div>
+      <label class="tg">Electric car<input type="checkbox" id="o_eb"><span class="sw"></span></label>
+    </div>
+  </div>
+  <div class="eyebrow" style="margin-top:20px">The traveller</div>
+  <div class="persons" id="persons">
+    <button type="button" class="chip" data-k="lic" aria-pressed="true">Driving licence</button>
+    <button type="button" class="chip" data-k="fam" aria-pressed="true">Knows carsharing well</button>
+    <button type="button" class="chip" data-k="use" aria-pressed="true">Has used carsharing</button>
+    <button type="button" class="chip" data-k="inc" aria-pressed="false">Income €2,000+</button>
+    <button type="button" class="chip" data-k="hh" aria-pressed="false">1–2 person household</button>
+    <button type="button" class="chip" data-k="bike" aria-pressed="false">Owns a bike</button>
+    <button type="button" class="chip" data-k="mm" aria-pressed="false">Frequent e-scooter / bikeshare rider</button>
+    <button type="button" class="chip" data-k="app" aria-pressed="false">Cares a lot about the app</button>
+  </div>
+  <div class="share" id="share" role="img" aria-label="Predicted choice shares"></div>
+  <div class="legend" style="margin-top:8px"><span><i style="background:var(--km)"></i>A · per km</span><span><i style="background:var(--min)"></i>B · per minute</span><span><i style="background:var(--none)"></i>Neither</span></div>
+  <p class="note" style="margin-top:12px">Coefficients from Table 7; "frequent rider" and "cares about the app" set the latent variables one standard deviation above average. Access distance (50–150 m) was not significant, so it is left out.</p>
+</section>
+
+<article class="col">
+  <p>Three things stand out. First, the app rating had the largest effect of any service attribute: each extra star is worth about €1.10 on an A trip. Second, at the same average price, people leaned towards paying per minute, possibly because it leaves a chance of a cheaper ride. Third, people who ride shared e-scooters and bikes, and people who care about the app, favoured per-minute pricing, the model they already know from micromobility.</p>
+  <p>Personality did not affect the payment choice directly. Gender only entered through the latent variables: men were more often frequent micromobility riders, and less likely to rate the app as very important.</p>
+
+  <h2>Where do carsharing trips come from?</h2>
+  <p>We asked users which mode they would have taken for their last carsharing trip. The answer matters for the climate: replacing a private car is good news, replacing a subway ride is not.</p>
+</article>
+
+<section class="panel" aria-labelledby="rep-h">
+  <div class="panel-head">
+    <h3 id="rep-h">Mode replaced by the last carsharing trip</h3>
+    <div class="seg" id="repSeg" role="group" aria-label="Group">
+      <button type="button" data-g="0" aria-pressed="true">Men</button>
+      <button type="button" data-g="1" aria-pressed="false">Women</button>
+    </div>
+  </div>
+  <div class="bars" id="repBars"></div>
+  <p class="note" style="margin-top:14px">Share of users, top five modes (Table 9). <span style="color:var(--km)">Public transport</span> · <span style="color:var(--min)">low-occupancy car trips</span>.</p>
+</section>
+
+<article class="col">
+  <p>About 40% of users replaced a U-Bahn or S-Bahn trip, which likely adds kilometres driven. About 35% replaced a private car or ride-hailing trip, which likely saves them. Our shift model showed who moves away from cars: people with higher incomes, full-time jobs, access to a car and a willingness to walk under five minutes to the vehicle. Frequent public transport riders were less likely to make that shift.</p>
+
+  <h2>Four models, one picture</h2>
+  <p>We estimated four hybrid choice models. Each combines observed characteristics with latent psychological factors measured through the survey.</p>
+</article>
+
+<div class="models">
+  <div class="m"><h3>Knowledge</h3><div class="q">Who knows carsharing well?</div>
+    <ul><li class="up"><b>+</b>Has used carsharing</li><li class="up"><b>+</b>Driving licence</li><li class="up"><b>+</b>Full-time job</li><li class="up"><b>+</b>Adventurous personality</li><li class="up"><b>+</b>Frequent PT user</li></ul></div>
+  <div class="m"><h3>Adoption</h3><div class="q">Who has used carsharing?</div>
+    <ul><li class="up"><b>+</b>High familiarity</li><li class="up"><b>+</b>Licence, degree, income</li><li class="up"><b>+</b>Frequent micromobility user</li><li class="dn"><b>−</b>Access to a car</li><li class="dn"><b>−</b>PT subscription, small household</li></ul></div>
+  <div class="m"><h3>Shift</h3><div class="q">Who swaps car trips for carsharing?</div>
+    <ul><li class="up"><b>+</b>Income €2,000+</li><li class="up"><b>+</b>Access to a car, full-time job</li><li class="up"><b>+</b>Walks under 5 min to the car</li><li class="dn"><b>−</b>Frequent PT user</li></ul></div>
+  <div class="m"><h3>Operator choice</h3><div class="q">Per km or per minute?</div>
+    <ul><li class="up"><b>+</b>Higher app rating</li><li class="up"><b>+</b>Electric car</li><li class="up"><b>+</b>Micromobility riders → per minute</li><li class="dn"><b>−</b>Trip cost</li><li class="dn"><b>−</b>Bike ownership, small household</li></ul></div>
+</div>
+
+<article class="col">
+  <h2>What this means for cities and operators</h2>
+  <ol class="imp">
+    <li><strong>Invest in the app.</strong> Ease of use was the most important feature and the rating drove operator choice more than any other attribute.</li>
+    <li><strong>Reach non-users.</strong> Familiarity is the biggest lever for adoption, so awareness campaigns aimed at people who don't know the service are well placed.</li>
+    <li><strong>Bundle with public transport.</strong> Pass holders use carsharing less. Integrating it into subscriptions or Mobility-as-a-Service platforms could position it as a first and last mile complement.</li>
+    <li><strong>Watch who is left out.</strong> Users were younger, more educated, higher earning and more often male. Carsharing needs a smartphone, digital payment and a licence, so access is uneven. Digital literacy and alternatives to app-only access deserve attention.</li>
+  </ol>
+
+  <h2>Limits of the study</h2>
+  <p>The sample targeted young residents, so it is not representative of Munich as a whole. Personality was self-reported, not measured with psychometric tests. The data were collected in early 2022, late in the COVID-19 pandemic. The experiment used a single hypothetical 11 km trip, and the effect of modal shift on total kilometres driven needs more data to quantify.</p>
+</article>
+
+<section class="cta col" style="max-width:760px">
+  <h2>Read the full paper</h2>
+  <p>The paper covers the survey design, factor analysis, all four model specifications with path diagrams, and the full coefficient tables. It is open access under CC BY 4.0.</p>
+  <a class="btn" href="https://doi.org/10.1007/s11116-024-10514-4" target="_blank" rel="noopener">Open in Transportation →</a>
+  <p class="cite">Abouelela, M., Al Haddad, C., &amp; Antoniou, C. (2024). Psychological factors impacts on carsharing use. <i>Transportation</i>. https://doi.org/10.1007/s11116-024-10514-4</p>
+</section>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+  /* ---------- Adoption model (Table 5) ---------- */
+  const terms = [
+    ['a_fam','Knows carsharing well',2.03],
+    ['a_lic','Driving licence',1.10],
+    ['a_ft','Full-time job',0.47],
+    ['a_inc','Income €2,000+',0.32],
+    ['a_bike','Owns a bike',0.25],
+    ['a_car','Access to a car',-0.46],
+    ['a_pt','PT subscription',-0.27],
+    ['a_hh','Small household',-0.21]
+  ];
+  let edu = 0.49;
+  const lab = v => v==0?'average':(v>0?'+':'−')+Math.abs(v)+' SD';
+  function adopt(){
+    const rows = [];
+    let V = -2.40;
+    terms.forEach(([id,name,b]) => { if($(id).checked){ V+=b; rows.push([name,b]); } });
+    if(edu){ V+=edu; rows.push([edu>0.5?'Master/PhD':'Bachelor',edu]); }
+    const adv = +$('a_adv').value, mm = +$('a_mm').value;
+    $('a_advv').textContent = lab(adv); $('a_mmv').textContent = lab(mm);
+    if(adv){ V+=0.10*adv; rows.push(['Adventurous',0.10*adv]); }
+    if(mm){ V+=0.28*mm; rows.push(['Micromobility rider',0.28*mm]); }
+    const p = 1/(1+Math.exp(-V));
+    $('a_out').textContent = Math.round(p*100)+'%';
+    $('a_meter').style.width = (p*100).toFixed(1)+'%';
+    rows.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+    const max = 2.4;
+    $('a_contribs').innerHTML = rows.map(([n,b])=>{
+      const w = Math.min(Math.abs(b)/max,1)*50;
+      const left = b>=0?50:50-w;
+      const col = b>=0?'var(--pos)':'var(--neg)';
+      return `<div class="cb"><span>${n}</span><span class="track"><span class="bar" style="left:${left}%;width:${w}%;background:${col}"></span></span><span class="v">${b>0?'+':'−'}${Math.abs(b).toFixed(2)}</span></div>`;
+    }).join('') || '<div class="note">Only the baseline applies.</div>';
+  }
+  document.querySelectorAll('#adoptOpts input').forEach(el=>el.addEventListener('input',adopt));
+  document.querySelectorAll('#a_edu button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#a_edu button').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true'); edu=+b.dataset.v; adopt();
+  }));
+  adopt();
+
+  /* ---------- Segmented helper ---------- */
+  function seg(id,fn){
+    const bs = document.querySelectorAll('#'+id+' button');
+    bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');fn(b.dataset.g);}));
+  }
+
+  /* ---------- Familiarity (Table 9) ---------- */
+  const famLabels = ["Don't know them","Heard of them","Know, not details","Very familiar"];
+  const famCols = ['var(--none)','#6E8FB5','var(--km)','var(--min)'];
+  const famData = {non:[24,33,39,4], user:[2,10,60,28]};
+  $('famLegend').innerHTML = famLabels.map((l,i)=>`<span><i style="background:${famCols[i]}"></i>${l}</span>`).join('');
+  function fam(g){
+    $('famStack').innerHTML = famData[g].map((v,i)=>`<div style="flex:${v};background:${famCols[i]}" title="${famLabels[i]}: ${v}%">${v>=6?v+'%':''}</div>`).join('');
+  }
+  seg('famSeg',fam); fam('non');
+
+  /* ---------- Features (Table 10) ---------- */
+  const feats = [
+    ['App ease of use','app',[4.20,4.21,4.25,4.17]],
+    ['App store rating','app',[3.54,3.74,3.68,3.61]],
+    ['Offers & bundles','phys',[3.65,3.81,3.81,3.67]],
+    ['Available at airport','phys',[3.60,3.71,3.82,3.52]],
+    ['Available in other cities','phys',[3.52,3.70,3.63,3.60]],
+    ['Different vehicle sizes','phys',[3.50,3.45,3.60,3.37]],
+    ['Electric vehicles','phys',[3.02,3.23,3.30,2.98]]
+  ];
+  $('featBars').innerHTML = feats.map((f,i)=>`<div class="hb"><span>${f[0]}</span><span class="t"><i id="fb${i}" style="background:${f[1]=='app'?'var(--km)':'var(--min)'}"></i><span class="num" id="fv${i}"></span></span></div>`).join('');
+  function feat(g){ feats.forEach((f,i)=>{ const v=f[2][g]; $('fb'+i).style.width=((v-1)/4*100)+'%'; $('fv'+i).textContent=v.toFixed(2); }); }
+  seg('featSeg',g=>feat(+g)); feat(0);
+
+  /* ---------- Replaced mode (Table 9) ---------- */
+  const reps = [['U-Bahn (underground)','pt',[24,26]],['S-Bahn (suburban train)','pt',[15,14]],['Car as driver','car',[14,11]],['Car as passenger','car',[11,12]],['E-hailing (Uber etc.)','car',[11,9]]];
+  $('repBars').innerHTML = reps.map((r,i)=>`<div class="hb"><span>${r[0]}</span><span class="t"><i id="rb${i}" style="background:${r[1]=='pt'?'var(--km)':'var(--min)'}"></i><span class="num" id="rv${i}"></span></span></div>`).join('');
+  function rep(g){ reps.forEach((r,i)=>{ const v=r[2][g]; $('rb'+i).style.width=(v/30*100)+'%'; $('rv'+i).textContent=v+'%'; }); }
+  seg('repSeg',g=>rep(+g)); rep(0);
+
+  /* ---------- Operator choice (Table 7) ---------- */
+  function stars(id){
+    const el=$(id);
+    const draw=()=>{ const v=+el.dataset.v; el.innerHTML=[3,4,5].map(n=>`<button type="button" aria-label="${n} stars" aria-pressed="${n==v}" data-n="${n}" class="${n<=v?'on':''}">★</button>`).join('')+`<span class="num" style="margin-left:6px;font-size:.85rem;align-self:center">${v}.0</span>`;
+      el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{el.dataset.v=b.dataset.n;draw();op();})); };
+    draw();
+  }
+  const person = {lic:1,fam:1,use:1,inc:0,hh:0,bike:0,mm:0,app:0};
+  document.querySelectorAll('#persons .chip').forEach(c=>c.addEventListener('click',()=>{
+    const k=c.dataset.k; person[k]=person[k]?0:1; c.setAttribute('aria-pressed',person[k]?'true':'false'); op();
+  }));
+  function op(){
+    const ca=+$('o_ca').value, cb=+$('o_cb').value;
+    $('o_cav').textContent='€'+ca.toFixed(2)+' · '+(ca/11).toFixed(2)+' €/km';
+    $('o_cbv').textContent='€'+cb.toFixed(2);
+    $('o_range').textContent='Shown as min €'+(cb*0.69).toFixed(1)+' · avg €'+cb.toFixed(1)+' · max €'+(cb*1.49).toFixed(1);
+    const ra=+$('o_ra').dataset.v, rb=+$('o_rb').dataset.v;
+    const ea=$('o_ea').checked?1:0, eb=$('o_eb').checked?1:0;
+    const P=person;
+    let VA = -0.37*ca + 0.41*ra + 0.16*ea + 0.34*P.inc + 0.57*P.lic + 0.64*P.fam + 0.79*P.use - 0.19*P.hh - 0.38*P.bike;
+    let VB = -0.32*cb + 0.30*rb + 0.16*eb + 0.41*P.inc + 0.43*P.lic + 0.38*P.fam + 0.83*P.use - 0.26*P.hh - 0.46*P.bike + 0.13*P.mm + 0.14*P.app;
+    const VN = -4.77;
+    const m=Math.max(VA,VB,VN), eA=Math.exp(VA-m), eB=Math.exp(VB-m), eN=Math.exp(VN-m), s=eA+eB+eN;
+    const pa=eA/s*100, pb=eB/s*100, pn=eN/s*100;
+    const cell=(p,c,t)=>`<div style="flex:${Math.max(p,0.01)};background:${c}" title="${t}: ${p.toFixed(1)}%">${p>=9?t+' '+Math.round(p)+'%':(p>=5?Math.round(p)+'%':'')}</div>`;
+    $('share').innerHTML = cell(pa,'var(--km)','A')+cell(pb,'var(--min)','B')+cell(pn,'var(--none)','None');
+    $('share').setAttribute('aria-label',`Predicted shares: A ${pa.toFixed(0)}%, B ${pb.toFixed(0)}%, neither ${pn.toFixed(0)}%`);
+  }
+  ['o_ca','o_cb','o_ea','o_eb'].forEach(id=>$(id).addEventListener('input',op));
+  stars('o_ra'); stars('o_rb'); op();
+})();
+</script>
+</body>
+</html>
