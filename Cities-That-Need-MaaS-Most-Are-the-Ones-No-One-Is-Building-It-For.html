@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cities That Need MaaS Most Are the Ones No One Is Building It For</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Sans:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0C0E18;
+  --surface: #131624;
+  --card: #1C2135;
+  --card2: #242A42;
+  --crimson: #CF3F3F;
+  --crimson-lt: #E87070;
+  --amber: #D4871A;
+  --amber-lt: #F0B040;
+  --teal: #2A9E7A;
+  --teal-lt: #4DC4A0;
+  --slate: #8898B4;
+  --muted: #546070;
+  --text: #BEC9D8;
+  --light: #D8E2EE;
+  --bright: #EEF4FB;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(200,220,255,0.14);
+  --ff-display: 'Playfair Display', serif;
+  --ff-body: 'IBM Plex Sans', sans-serif;
+  --ff-data: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--ff-body);
+  font-size: 17px;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(12,14,24,0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(1rem,4vw,2.5rem);
+  height: 52px;
+}
+.nav-brand {
+  font-family: var(--ff-data); font-size: 0.65rem;
+  color: var(--crimson-lt); letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-family: var(--ff-body); font-size: 0.75rem; font-weight: 600;
+  color: var(--muted); text-decoration: none; letter-spacing: 0.04em;
+  transition: color 0.18s;
+}
+.nav-links a:hover { color: var(--bright); }
+@media (max-width: 600px) { .nav-links { display: none; } }
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 7rem clamp(1.25rem,5vw,3rem) 5rem;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 55% 50% at 15% 25%, rgba(207,63,63,0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 60% at 85% 70%, rgba(42,158,122,0.09) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 50% at 55% 10%, rgba(212,135,26,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-noise {
+  position: absolute; inset: 0; z-index: 0; opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.hero-inner { max-width: 900px; position: relative; z-index: 1; }
+
+.eyebrow {
+  font-family: var(--ff-data); font-size: 0.65rem; font-weight: 500;
+  color: var(--crimson-lt); letter-spacing: 0.18em; text-transform: uppercase;
+  margin-bottom: 1.75rem; display: flex; align-items: center; gap: 0.9rem;
+}
+.eyebrow::before {
+  content: ''; display: block; width: 32px; height: 1px; background: var(--crimson);
+}
+
+h1 {
+  font-family: var(--ff-display); font-weight: 900;
+  font-size: clamp(2.2rem, 5.5vw, 4.5rem);
+  line-height: 1.07; color: var(--bright); letter-spacing: -0.02em;
+  margin-bottom: 1.75rem;
+}
+h1 em { font-style: italic; color: var(--amber-lt); }
+
+.hero-deck {
+  font-size: clamp(1rem,2vw,1.15rem); font-weight: 300;
+  color: var(--slate); line-height: 1.8; max-width: 640px; margin-bottom: 3rem;
+}
+.hero-deck strong { font-weight: 600; color: var(--light); }
+
+.hero-stats { display: flex; gap: clamp(1.5rem,4vw,3.5rem); flex-wrap: wrap; }
+.stat { display: flex; flex-direction: column; }
+.stat-n {
+  font-family: var(--ff-display); font-weight: 900;
+  font-size: clamp(1.9rem,4vw,2.75rem); color: var(--bright); line-height: 1;
+}
+.stat-l {
+  font-family: var(--ff-data); font-size: 0.6rem;
+  color: var(--muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-top: 0.3rem;
+}
+
+/* SECTION BASE */
+section { padding: clamp(3.5rem,7vw,6rem) clamp(1.25rem,5vw,3rem); }
+.wrap { max-width: 1100px; margin: 0 auto; }
+
+.section-tag {
+  font-family: var(--ff-data); font-size: 0.6rem; font-weight: 500;
+  color: var(--crimson-lt); letter-spacing: 0.18em; text-transform: uppercase;
+  margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.75rem;
+}
+.section-tag::before {
+  content: ''; display: inline-block; width: 18px; height: 1px; background: var(--crimson);
+}
+
+h2 {
+  font-family: var(--ff-display); font-weight: 900;
+  font-size: clamp(1.6rem,3.5vw,2.6rem);
+  color: var(--bright); line-height: 1.1; letter-spacing: -0.015em;
+  margin-bottom: 1.25rem;
+}
+h3 {
+  font-family: var(--ff-body); font-weight: 600;
+  font-size: 1.05rem; color: var(--light); margin-bottom: 0.5rem;
+}
+p { max-width: 68ch; margin-bottom: 1rem; }
+p:last-child { margin-bottom: 0; }
+
+/* SETUP */
+#setup { background: var(--surface); }
+.setup-layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem,5vw,5rem); margin-top: 2.75rem; align-items: start;
+}
+@media (max-width: 760px) { .setup-layout { grid-template-columns: 1fr; } }
+
+.pullquote {
+  font-family: var(--ff-display); font-style: italic;
+  font-size: 1.3rem; color: var(--light); line-height: 1.6;
+  border-left: 3px solid var(--crimson); padding-left: 1.5rem;
+  margin: 1.75rem 0;
+}
+
+.construct-grid { display: flex; flex-direction: column; gap: 0.5rem; }
+.construct-row {
+  display: flex; align-items: flex-start; gap: 1rem;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.9rem 1.1rem;
+}
+.construct-code {
+  font-family: var(--ff-data); font-size: 0.65rem; font-weight: 500;
+  letter-spacing: 0.06em; padding: 0.2rem 0.5rem; border-radius: 4px;
+  color: white; flex-shrink: 0; margin-top: 0.1rem; min-width: 72px; text-align: center;
+}
+.code-sig  { background: var(--crimson); }
+.code-part { background: var(--amber); }
+.code-rej  { background: var(--muted); }
+.construct-label { font-size: 0.82rem; color: var(--text); line-height: 1.5; }
+.construct-label strong { color: var(--light); display: block; font-size: 0.85rem; }
+
+/* PARADOX */
+#paradox { background: var(--ink); }
+.paradox-layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem,5vw,5rem); margin-top: 2.75rem; align-items: start;
+}
+@media (max-width: 760px) { .paradox-layout { grid-template-columns: 1fr; } }
+
+.commute-chart { width: 100%; }
+.commute-row {
+  margin-bottom: 1.75rem;
+}
+.commute-label {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 0.6rem;
+}
+.commute-name {
+  font-family: var(--ff-body); font-weight: 600; font-size: 0.85rem; color: var(--light);
+}
+.commute-pct {
+  font-family: var(--ff-data); font-size: 0.75rem; color: var(--slate);
+}
+.commute-track {
+  background: var(--card); border-radius: 6px; height: 44px; overflow: hidden;
+  position: relative;
+}
+.commute-fill {
+  height: 100%; border-radius: 6px; width: 0;
+  transition: width 1.2s cubic-bezier(0.16,1,0.3,1);
+  display: flex; align-items: center; padding-left: 1rem;
+}
+.commute-fill span {
+  font-family: var(--ff-data); font-size: 0.65rem;
+  font-weight: 500; color: rgba(255,255,255,0.85);
+  white-space: nowrap;
+}
+.fill-high  { background: linear-gradient(90deg, #0E5E42, #2A9E7A); }
+.fill-mid   { background: linear-gradient(90deg, #7A5000, #D4871A); }
+.fill-low   { background: linear-gradient(90deg, #7A1818, #CF3F3F); }
+
+.paradox-callout {
+  background: linear-gradient(135deg, rgba(207,63,63,0.1), rgba(207,63,63,0.04));
+  border: 1px solid rgba(207,63,63,0.28);
+  border-radius: 14px; padding: 2rem;
+}
+.p-callout-n {
+  font-family: var(--ff-display); font-weight: 900; font-style: italic;
+  font-size: clamp(2rem,5vw,3.5rem); color: var(--crimson-lt); line-height: 1; margin-bottom: 0.5rem;
+}
+.p-callout-txt { font-size: 0.95rem; color: var(--light); line-height: 1.65; max-width: none; }
+.p-callout-txt strong { color: var(--crimson-lt); }
+
+.rejected-banner {
+  margin-top: 2.5rem; padding: 1.75rem 2rem;
+  background: rgba(207,63,63,0.07); border: 1px solid rgba(207,63,63,0.2);
+  border-radius: 10px; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+}
+.rej-label {
+  font-family: var(--ff-data); font-size: 0.6rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--crimson-lt); flex-shrink: 0;
+  background: rgba(207,63,63,0.15); padding: 0.3rem 0.7rem; border-radius: 4px;
+}
+.rej-text { font-size: 0.9rem; color: var(--light); line-height: 1.6; max-width: none; }
+.rej-text strong { color: var(--crimson-lt); }
+
+/* DRIVERS */
+#drivers { background: var(--surface); }
+.coeff-chart { margin-top: 2.5rem; }
+.coeff-row {
+  display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;
+}
+.coeff-label {
+  font-family: var(--ff-body); font-weight: 600; font-size: 0.82rem;
+  width: 220px; flex-shrink: 0; color: var(--text);
+}
+.coeff-track {
+  flex: 1; background: var(--card); border-radius: 4px;
+  height: 32px; overflow: hidden; position: relative;
+}
+.coeff-fill {
+  height: 100%; border-radius: 4px; width: 0;
+  transition: width 1.3s cubic-bezier(0.16,1,0.3,1);
+  display: flex; align-items: center; padding-right: 0.6rem;
+  justify-content: flex-end;
+}
+.coeff-fill.rejected { opacity: 0.3; background: var(--muted) !important; }
+.coeff-val {
+  font-family: var(--ff-data); font-size: 0.68rem; font-weight: 500;
+  color: rgba(255,255,255,0.9); white-space: nowrap;
+}
+.coeff-sig {
+  font-family: var(--ff-data); font-size: 0.6rem; color: var(--muted);
+  width: 55px; flex-shrink: 0; text-align: right;
+}
+.c-perf   { background: linear-gradient(90deg,#8B1A1A,#CF3F3F); }
+.c-exp    { background: linear-gradient(90deg,#D4871A,#F0B040); }
+.c-soc    { background: linear-gradient(90deg,#0A6B4C,#2A9E7A); }
+.c-trust  { background: linear-gradient(90deg,#17457A,#3B82F6); }
+.c-age    { background: linear-gradient(90deg,#4B2878,#8B5CF6); }
+.c-sus    { background: linear-gradient(90deg,#4B6A00,#86BB00); }
+.c-neg    { background: linear-gradient(90deg,#454545,#777); }
+
+.coeff-note { font-size: 0.8rem; color: var(--muted); margin-top: 1.5rem; max-width: 70ch; }
+.coeff-note strong { color: var(--slate); }
+
+/* CONTEXT / MULTIGROUP */
+#context { background: var(--ink); }
+.mg-tabs {
+  display: flex; gap: 0; margin: 2rem 0;
+  border: 1px solid var(--border2); border-radius: 8px; overflow: hidden;
+  width: fit-content;
+}
+.mg-tab {
+  font-family: var(--ff-data); font-size: 0.7rem; font-weight: 500;
+  letter-spacing: 0.06em; padding: 0.6rem 1.5rem;
+  background: transparent; color: var(--muted);
+  border: none; cursor: pointer;
+  transition: all 0.18s; text-transform: uppercase;
+  border-right: 1px solid var(--border2);
+}
+.mg-tab:last-child { border-right: none; }
+.mg-tab.on { background: var(--crimson); color: white; }
+.mg-tab:not(.on):hover { background: var(--card); color: var(--light); }
+
+.mg-panel { display: none; }
+.mg-panel.on { display: block; }
+
+.mg-layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem,4vw,4rem); align-items: start;
+}
+@media (max-width: 720px) { .mg-layout { grid-template-columns: 1fr; } }
+
+.mg-desc { font-size: 0.9rem; color: var(--text); line-height: 1.7; max-width: none; }
+.mg-desc strong { color: var(--light); }
+.mg-desc em { font-style: italic; color: var(--slate); }
+
+.mg-bars { display: flex; flex-direction: column; gap: 0.75rem; }
+.mgb-row { display: flex; align-items: center; gap: 0.75rem; }
+.mgb-name { font-size: 0.75rem; font-weight: 600; color: var(--text); width: 160px; flex-shrink: 0; }
+.mgb-track { flex: 1; background: var(--card); border-radius: 4px; height: 28px; overflow: hidden; }
+.mgb-fill {
+  height: 100%; border-radius: 4px;
+  display: flex; align-items: center; padding-right: 0.5rem;
+  justify-content: flex-end; min-width: 20px;
+}
+.mgb-val { font-family: var(--ff-data); font-size: 0.65rem; color: rgba(255,255,255,0.9); }
+.mgb-ns { opacity: 0.3; }
+
+/* CITIES */
+#cities { background: var(--surface); }
+.cities-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr));
+  gap: 1rem; margin-top: 2.5rem;
+}
+.city-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem; position: relative; overflow: hidden;
+}
+.city-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+}
+.cc-high::before { background: linear-gradient(90deg,#0E5E42,#2A9E7A); }
+.cc-mid::before  { background: linear-gradient(90deg,#7A5000,#D4871A); }
+.cc-low::before  { background: linear-gradient(90deg,#7A1818,#CF3F3F); }
+
+.cc-country { font-family: var(--ff-data); font-size: 0.6rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.3rem; }
+.cc-name { font-family: var(--ff-display); font-weight: 700; font-size: 1.3rem; color: var(--bright); margin-bottom: 1rem; }
+.cc-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.3rem 0; border-bottom: 1px solid var(--border); }
+.cc-row:last-child { border-bottom: none; }
+.cc-key { font-size: 0.75rem; color: var(--slate); }
+.cc-val { font-family: var(--ff-data); font-size: 0.75rem; color: var(--light); }
+.cc-badge {
+  font-family: var(--ff-data); font-size: 0.6rem; padding: 0.15rem 0.5rem;
+  border-radius: 3px; letter-spacing: 0.04em;
+}
+.badge-high { background: rgba(42,158,122,0.2); color: #4DC4A0; }
+.badge-mid  { background: rgba(212,135,26,0.2); color: #F0B040; }
+.badge-low  { background: rgba(207,63,63,0.2); color: #E87070; }
+
+/* HYPOTHESES */
+#hypotheses { background: var(--ink); }
+.hyp-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+  gap: 0.75rem; margin-top: 2.5rem;
+}
+.hyp-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 1.1rem 1.25rem;
+  display: flex; gap: 1rem; align-items: flex-start;
+}
+.hyp-verdict {
+  font-family: var(--ff-data); font-size: 0.65rem; letter-spacing: 0.06em;
+  padding: 0.25rem 0.6rem; border-radius: 4px; flex-shrink: 0; margin-top: 0.1rem;
+}
+.v-endorsed { background: rgba(42,158,122,0.2); color: #4DC4A0; }
+.v-partial  { background: rgba(212,135,26,0.2); color: #F0B040; }
+.v-rejected { background: rgba(207,63,63,0.2); color: #E87070; }
+
+.hyp-label { font-size: 0.75rem; color: var(--slate); font-weight: 600; margin-bottom: 0.2rem; }
+.hyp-text { font-size: 0.8rem; color: var(--text); line-height: 1.55; max-width: none; }
+
+/* FINDINGS */
+#findings { background: var(--surface); }
+.findings-stack { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.finding {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 2rem;
+  display: grid; grid-template-columns: 56px 1fr; gap: 2rem; align-items: start;
+  opacity: 0; transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.finding.vis { opacity: 1; transform: none; }
+.finding-n {
+  font-family: var(--ff-display); font-weight: 900;
+  font-size: 2.5rem; color: var(--crimson); opacity: 0.45; line-height: 1;
+}
+.finding h3 { margin-bottom: 0.4rem; color: var(--bright); }
+.finding p { font-size: 0.88rem; max-width: none; }
+
+/* CTA */
+#cta { background: var(--ink); text-align: center; padding: 5rem 2rem; }
+.cta-wrap { max-width: 540px; margin: 0 auto; }
+.cta-btn {
+  display: inline-block; margin-top: 2rem;
+  padding: 0.9rem 2.25rem; background: var(--crimson);
+  color: white; font-family: var(--ff-body); font-weight: 600;
+  font-size: 0.85rem; letter-spacing: 0.04em; text-decoration: none;
+  border-radius: 7px; text-transform: uppercase;
+  transition: background 0.2s, transform 0.18s;
+}
+.cta-btn:hover { background: #B82E2E; transform: translateY(-2px); }
+
+/* FOOTER */
+footer {
+  background: var(--ink); border-top: 1px solid var(--border);
+  padding: 2.5rem clamp(1.25rem,5vw,3rem); text-align: center;
+}
+.citation {
+  font-family: var(--ff-data); font-size: 0.7rem;
+  color: var(--muted); line-height: 1.9;
+  max-width: 820px; margin: 0 auto;
+}
+.citation a { color: var(--crimson-lt); text-decoration: none; }
+.citation a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">Transportation Research Part A · 2026</span>
+  <ul class="nav-links">
+    <li><a href="#paradox">The Paradox</a></li>
+    <li><a href="#drivers">Drivers</a></li>
+    <li><a href="#context">By Context</a></li>
+    <li><a href="#cities">Cities</a></li>
+    <li><a href="#hypotheses">Results</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-noise" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">New research · 10 cities · 3,828 participants</div>
+    <h1>The Cities That Need MaaS Most<br>Are the Ones <em>No One Is<br>Building It For</em></h1>
+    <p class="hero-deck">
+      A new study surveyed commuters across Europe, Latin America, Africa, and Asia about their willingness
+      to adopt Mobility as a Service. The findings are a direct challenge to a decade of investment priorities:
+      <strong>the cities with the most sophisticated transport systems have the lowest appetite for MaaS adoption —
+      and the cities with the most fragmented, unreliable networks want it most.</strong>
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-n">10</span><span class="stat-l">Cities</span></div>
+      <div class="stat"><span class="stat-n">3,828</span><span class="stat-l">Respondents</span></div>
+      <div class="stat"><span class="stat-n">7</span><span class="stat-l">Latent constructs</span></div>
+      <div class="stat"><span class="stat-n">4</span><span class="stat-l">Continents</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SETUP -->
+<section id="setup">
+  <div class="wrap">
+    <div class="section-tag">What was tested</div>
+    <h2>Beyond demographics: testing the psychological drivers of MaaS adoption</h2>
+    <div class="setup-layout">
+      <div>
+        <p>
+          Why do some people embrace new transport services while others never try them? The researchers
+          applied the Extended Unified Theory of Acceptance and Use of Technology (UTAUT2) — a framework
+          originally designed for workplace software, adapted here to mobility.
+        </p>
+        <div class="pullquote">
+          "Attitudes and perceptions may be even more important than socio-demographics or cost-related
+          attributes in shaping MaaS adoption."
+        </div>
+        <p>
+          They also added two constructs from recent literature that prior MaaS studies had not tested together:
+          Sustainability Awareness and Trust in digital mobility services. The final model tested seven latent
+          constructs plus observed variables like age, car ownership, and commute satisfaction — across
+          3,828 respondents in 10 cities simultaneously.
+        </p>
+        <p>
+          Crucially, the study then split the analysis by each city's transport system maturity, using the
+          IMPReSS score to classify cities as High, Medium, or Low MaaS development. The question was
+          not just "what drives adoption globally?" but "does it differ by context?"
+        </p>
+      </div>
+      <div>
+        <p style="font-family:var(--ff-data);font-size:0.6rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.75rem;">The 7 constructs tested and their outcome in the base model:</p>
+        <div class="construct-grid">
+          <div class="construct-row">
+            <span class="construct-code code-sig">PERF</span>
+            <div class="construct-label">
+              <strong>Performance Expectancy</strong>
+              Belief that MaaS will improve commute quality. The single strongest predictor. ✓ Supported
+            </div>
+          </div>
+          <div class="construct-row">
+            <span class="construct-code code-sig">SOCINF</span>
+            <div class="construct-label">
+              <strong>Social Influence</strong>
+              Peers and media recommending new mobility. Significant — especially in low-IMPReSS cities. ✓ Supported
+            </div>
+          </div>
+          <div class="construct-row">
+            <span class="construct-code code-sig">TRUST</span>
+            <div class="construct-label">
+              <strong>Trust in Digital Mobility</strong>
+              Confidence in app safety, pricing, and reliability. Directly increases adoption intent. ✓ Supported
+            </div>
+          </div>
+          <div class="construct-row">
+            <span class="construct-code code-sig">SUSAWR</span>
+            <div class="construct-label">
+              <strong>Sustainability Awareness</strong>
+              Environmental values guiding transport choices. Significant in High and Medium groups only. ✓ Supported
+            </div>
+          </div>
+          <div class="construct-row">
+            <span class="construct-code code-part">HED</span>
+            <div class="construct-label">
+              <strong>Hedonic Motivation</strong>
+              Finding new mobility apps fun or exciting. Only significant in high-IMPReSS cities. ~ Partial
+            </div>
+          </div>
+          <div class="construct-row">
+            <span class="construct-code code-rej">EFF</span>
+            <div class="construct-label">
+              <strong>Effort Expectancy</strong>
+              Perceived ease of using the app. Not significant — people already know how apps work. ✗ Rejected
+            </div>
+          </div>
+          <div class="construct-row">
+            <span class="construct-code code-rej">HABIT</span>
+            <div class="construct-label">
+              <strong>Habit / Price Value</strong>
+              Not tested — MaaS is new, so habits cannot exist and prices are unknown. — Not applicable
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARADOX -->
+<section id="paradox">
+  <div class="wrap">
+    <div class="section-tag">The main finding</div>
+    <h2>The more integrated a city's transport,<br>the <span style="color:var(--crimson-lt)">less</span> its residents want MaaS</h2>
+    <p style="font-size:1.05rem; max-width:65ch;">
+      The researchers hypothesized that cities with better-developed transport systems (higher IMPReSS scores)
+      would show higher MaaS acceptance, since residents would have already experienced what integrated mobility
+      feels like. The data showed exactly the opposite.
+    </p>
+
+    <div class="paradox-layout" style="margin-top:2.75rem">
+      <div>
+        <p style="font-family:var(--ff-data);font-size:0.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.25rem;">% OF RESPONDENTS REPORTING HIGH COMMUTE SATISFACTION, BY CITY GROUP:</p>
+        <div class="commute-chart" id="commuteChart">
+          <div class="commute-row">
+            <div class="commute-label">
+              <span class="commute-name">High IMPReSS cities</span>
+              <span class="commute-pct">Ghent · Hong Kong · Lisbon</span>
+            </div>
+            <div class="commute-track"><div class="commute-fill fill-high" data-pct="52"><span>52% highly satisfied</span></div></div>
+          </div>
+          <div class="commute-row">
+            <div class="commute-label">
+              <span class="commute-name">Medium IMPReSS cities</span>
+              <span class="commute-pct">Bogotá · Porto Alegre · Santiago · Valencia</span>
+            </div>
+            <div class="commute-track"><div class="commute-fill fill-mid" data-pct="38"><span>~38% highly satisfied</span></div></div>
+          </div>
+          <div class="commute-row">
+            <div class="commute-label">
+              <span class="commute-name">Low IMPReSS cities</span>
+              <span class="commute-pct">Barranquilla · Cairo · Manila</span>
+            </div>
+            <div class="commute-track"><div class="commute-fill fill-low" data-pct="28"><span>28% highly satisfied</span></div></div>
+          </div>
+        </div>
+        <p style="font-size:0.78rem;color:var(--muted);margin-top:1rem;">
+          Commute satisfaction <strong style="color:var(--slate)">reduces</strong> MaaS adoption intent (estimate = −0.035, p = 0.002).
+          Where transport systems are good and people are satisfied, they have less reason to switch.
+        </p>
+      </div>
+
+      <div>
+        <div class="paradox-callout">
+          <div class="p-callout-n">H6 Rejected</div>
+          <p class="p-callout-txt">
+            The hypothesis that <strong>"the more developed a city's transport system, the higher the intention to use MaaS"</strong>
+            was directly falsified. High-IMPReSS cities — where the existing transport infrastructure is most robust —
+            produced the <strong style="color:var(--crimson-lt)">lowest MaaS adoption intent</strong> in the study.
+          </p>
+          <p style="font-size:0.82rem;color:var(--slate);margin-top:1rem;max-width:none;">
+            In cities where commuters are already satisfied, MaaS cannot simply promise integration — it needs to offer
+            additional, differentiated value. In contrast, in cities with fragmented, informal, and unreliable transport,
+            the bar is lower: even basic integration delivers meaningful improvement.
+          </p>
+        </div>
+        <div class="rejected-banner">
+          <span class="rej-label">Policy shift</span>
+          <p class="rej-text">
+            MaaS investment has been concentrated in <strong>European cities with mature transport networks</strong>
+            — exactly the cities where residents are <strong>least motivated to adopt it</strong>.
+            The frontier of MaaS potential is in Bogotá, Cairo, and Manila, not Helsinki.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DRIVERS -->
+<section id="drivers">
+  <div class="wrap">
+    <div class="section-tag">Base SEM model</div>
+    <h2>What actually drives someone to want MaaS</h2>
+    <p style="font-size:1.05rem;max-width:65ch;">
+      Across all 3,828 respondents in a single structural equation model, these are the standardized
+      regression coefficients for the intention to use MaaS. Bars in grey are not statistically significant.
+    </p>
+    <div class="coeff-chart" id="coeffChart"></div>
+    <p class="coeff-note">
+      Model fit: CFI = 0.95, TLI = 0.95, RMSEA = 0.040. <strong>Performance Expectancy</strong> (the belief that
+      MaaS will actually improve your commute) dominates — nearly twice the effect of Social Influence.
+      <strong>Effort Expectancy</strong> is not significant: in 2024, people already know how to use apps.
+    </p>
+  </div>
+</section>
+
+<!-- CONTEXT -->
+<section id="context">
+  <div class="wrap">
+    <div class="section-tag">Multi-group analysis</div>
+    <h2>The same driver, completely different force — depending on where you live</h2>
+    <p style="font-size:1.05rem; max-width:65ch;">
+      When the structural equation model was re-run separately for High, Medium, and Low IMPReSS cities,
+      the results differed sharply. The measurement model itself was not invariant across groups, confirming
+      that one universal model cannot capture MaaS adoption dynamics globally.
+    </p>
+    <p style="max-width:65ch;">Select a group to see how each driver shifts:</p>
+
+    <div class="mg-tabs" role="tablist">
+      <button class="mg-tab on" data-mg="high" role="tab" aria-selected="true">High IMPReSS</button>
+      <button class="mg-tab" data-mg="med" role="tab" aria-selected="false">Medium IMPReSS</button>
+      <button class="mg-tab" data-mg="low" role="tab" aria-selected="false">Low IMPReSS</button>
+    </div>
+
+    <div class="mg-panel on" id="mgpanel-high">
+      <div class="mg-layout">
+        <div>
+          <h3 style="color:var(--teal-lt);margin-bottom:1rem;">Ghent · Hong Kong · Lisbon</h3>
+          <p class="mg-desc">
+            <strong>Pragmatic and reliability-focused.</strong> Performance Expectancy (0.304) and Trust (0.083)
+            are the main drivers. Hedonic Motivation is significant here and nowhere else — residents of well-integrated
+            cities with high digital literacy still find novelty and enjoyment in new services.
+          </p>
+          <p class="mg-desc" style="margin-top:0.9rem;">
+            <em>Notably:</em> Commute Satisfaction has essentially no effect. Satisfaction with existing services
+            doesn't actively suppress MaaS interest in this group, but neither does dissatisfaction fuel it —
+            MaaS must compete on its own merits. Social Influence is weakest here: peer endorsement matters
+            less when everyone already uses sophisticated apps.
+          </p>
+          <p class="mg-desc" style="margin-top:0.9rem;">
+            Sustainability Awareness is modestly significant, suggesting environmental values play a role
+            in a context where "going green" is already a mainstream aspiration.
+          </p>
+        </div>
+        <div>
+          <div class="mg-bars" id="mg-high-bars"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mg-panel" id="mgpanel-med">
+      <div class="mg-layout">
+        <div>
+          <h3 style="color:var(--amber-lt);margin-bottom:1rem;">Bogotá · Porto Alegre · Santiago · Valencia</h3>
+          <p class="mg-desc">
+            <strong>Performance matters most here — more than anywhere else.</strong> The highest Performance
+            Expectancy coefficient in the study (0.403) appears in the Medium IMPReSS group.
+            These cities sit at a tipping point: users can imagine what seamless mobility could feel like,
+            but their current systems don't yet deliver it.
+          </p>
+          <p class="mg-desc" style="margin-top:0.9rem;">
+            Trust has a stronger effect than in High IMPReSS cities (0.171 vs 0.083), suggesting that
+            digital trust is still being established. Social Influence is growing in relevance (0.128),
+            as MaaS awareness spreads but isn't yet saturating the social environment.
+          </p>
+          <p class="mg-desc" style="margin-top:0.9rem;">
+            <em>Unique to this group:</em> Gender is significant (p = 0.022, coefficient = −0.094), suggesting
+            women in mid-maturity cities are less likely to intend to use MaaS — possibly because current
+            alternatives don't address safety or trip-chaining needs well enough.
+          </p>
+        </div>
+        <div>
+          <div class="mg-bars" id="mg-med-bars"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mg-panel" id="mgpanel-low">
+      <div class="mg-layout">
+        <div>
+          <h3 style="color:var(--crimson-lt);margin-bottom:1rem;">Barranquilla · Cairo · Manila</h3>
+          <p class="mg-desc">
+            <strong>Social Influence dominates.</strong> With the highest Social Influence coefficient in the
+            entire study (0.287), adoption in low-IMPReSS cities is driven more by what peers and social
+            media recommend than by personal utility expectations. MaaS is new and unfamiliar here —
+            people look to others for cues.
+          </p>
+          <p class="mg-desc" style="margin-top:0.9rem;">
+            Trust has a strong effect (0.197), reflecting the importance of overcoming skepticism toward
+            digital platforms in contexts where app-based services are less established.
+            MaaS platforms entering these markets must build credibility first.
+          </p>
+          <p class="mg-desc" style="margin-top:0.9rem;">
+            <em>Notably absent:</em> Sustainability Awareness shows zero effect (p = 0.972).
+            In settings with serious mobility poverty, environmental reasoning does not drive transport
+            decisions — reliability, cost, and social proof do. Marketing campaigns built around climate
+            messaging would be misaligned with this audience.
+          </p>
+        </div>
+        <div>
+          <div class="mg-bars" id="mg-low-bars"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CITIES -->
+<section id="cities">
+  <div class="wrap">
+    <div class="section-tag">The 10 cities</div>
+    <h2>Four continents, ten realities</h2>
+    <p style="font-size:1.05rem; max-width:65ch;">
+      Cities are grouped by IMPReSS maturity level. The range spans from Cairo (GDP per capita €3,951, population 22 million,
+      IMPReSS Low) to Ghent (GDP per capita €47,300, population 260,000, IMPReSS High) — a 12-fold gap in economic output within the same study.
+    </p>
+    <div class="cities-grid" id="citiesGrid"></div>
+  </div>
+</section>
+
+<!-- HYPOTHESES -->
+<section id="hypotheses">
+  <div class="wrap">
+    <div class="section-tag">12 hypotheses</div>
+    <h2>What the study confirmed, partially confirmed, and overturned</h2>
+    <p style="max-width:65ch;">Every hypothesis was preregistered and tested in the structural equation model. Here is the full scorecard.</p>
+    <div class="hyp-grid" id="hypGrid"></div>
+  </div>
+</section>
+
+<!-- FINDINGS -->
+<section id="findings">
+  <div class="wrap">
+    <div class="section-tag">Key takeaways</div>
+    <h2>Five things this study changes about how we think about MaaS</h2>
+    <div class="findings-stack" id="findingsStack">
+      <div class="finding">
+        <div class="finding-n">01</div>
+        <div>
+          <h3>MaaS is a solution for broken transport, not polished transport</h3>
+          <p>The highest MaaS adoption intent is in cities with fragmented, unreliable, informal transport systems. Where commuters are dissatisfied, they're motivated to try something new. The decade-long focus on implementing MaaS in Europe's most integrated cities has been targeting the wrong audience.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-n">02</div>
+        <div>
+          <h3>"Will it help me?" beats "Is it easy?" and "Is it fun?"</h3>
+          <p>Performance Expectancy is the dominant driver of MaaS adoption across all city groups. Effort Expectancy is irrelevant — people already know how to use apps. Hedonic Motivation only matters in cities with advanced transport systems. The pitch for MaaS should lead with utility, not novelty.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-n">03</div>
+        <div>
+          <h3>Social proof is the underestimated lever — especially where MaaS is unknown</h3>
+          <p>Social Influence is weakest in Ghent and Hong Kong (0.080), and nearly four times stronger in Barranquilla, Cairo, and Manila (0.287). In cities where MaaS is a new concept, peer endorsement and social media representation matter far more than individual utility calculations. Community-based rollout strategies are not optional in these contexts.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-n">04</div>
+        <div>
+          <h3>Environmental messaging doesn't work where basic mobility needs are unmet</h3>
+          <p>Sustainability Awareness is a significant predictor of MaaS adoption in High and Medium IMPReSS cities, but its effect is statistically zero in Low IMPReSS cities. Climate-framed campaigns would likely fail to move commuters in Barranquilla, Cairo, or Manila. Trust and social proof are the entry points there.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-n">05</div>
+        <div>
+          <h3>No single model works — and no single strategy should</h3>
+          <p>The measurement model for MaaS adoption is not invariant across city groups: respondents in different transport contexts interpret the same constructs differently, weight them differently, and respond to different incentives. A one-size-fits-all MaaS strategy is not just inefficient — the data suggest it is fundamentally unsuited to global deployment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-wrap">
+    <div class="section-tag" style="justify-content:center;">Read the full paper</div>
+    <h2 style="text-align:center;">Complete SEM results, city data,<br>and policy recommendations</h2>
+    <p style="text-align:center;max-width:none;">
+      Published open access in <em>Transportation Research Part A</em>, Volume 207 (2026).
+      Includes the full structural equation model, multi-group invariance tests,
+      and EFA/CFA results across 3,828 respondents in 10 cities.
+    </p>
+    <div style="text-align:center;">
+      <a href="https://doi.org/10.1016/j.tra.2026.104951" target="_blank" rel="noopener" class="cta-btn">
+        Read on ScienceDirect
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="citation">
+    Orozco-Fontalvo, M., Oviedo-Trespalacios, O., Useche, S., He, S.Y., Mangones, S., Gutierrez, M., Christ, A.K.,
+    Hook, H., Abouelela, M., Bolivar-Redondo, J., Bulla-Cruz, L., Hasselwander, M., &amp; Moura, F. (2026).
+    Global contexts, local intentions: modeling MaaS acceptance across 10 cities.
+    <em>Transportation Research Part A</em>, 207, 104951.
+    <a href="https://doi.org/10.1016/j.tra.2026.104951">https://doi.org/10.1016/j.tra.2026.104951</a>
+    <br>
+    <span style="color:#2A3448;margin-top:0.5rem;display:inline-block;">
+      This blog post was created to summarise and promote the research. All data and findings are from the original paper.
+    </span>
+  </div>
+</footer>
+
+<script>
+// ===== DATA =====
+const coeffData = [
+  { name: 'Performance Expectancy → Intent', est: 0.321, p: '<0.001', sig: true, cls: 'c-perf' },
+  { name: 'Prior MaaS Experience → Intent',  est: 0.210, p: '<0.001', sig: true, cls: 'c-exp' },
+  { name: 'Social Influence → Intent',        est: 0.146, p: '<0.001', sig: true, cls: 'c-soc' },
+  { name: 'Trust → Intent',                   est: 0.142, p: '<0.001', sig: true, cls: 'c-trust' },
+  { name: 'Early Working Age → Intent',       est: 0.107, p: '<0.001', sig: true, cls: 'c-age' },
+  { name: 'Sustainability Awareness → Intent',est: 0.066, p: '<0.001', sig: true, cls: 'c-sus' },
+  { name: 'Hedonic Motivation → Intent',      est: 0.039, p: '0.084',  sig: false, cls: 'c-neg' },
+  { name: 'Commute Satisfaction → Intent',    est: -0.035,p: '0.002',  sig: true, cls: 'c-neg', neg: true },
+  { name: 'Car Ownership → Intent',           est: -0.041,p: '0.062',  sig: false, cls: 'c-neg', neg: true },
+  { name: 'Effort Expectancy → Intent',       est: -0.006,p: '0.793',  sig: false, cls: 'c-neg', rejected: true },
+];
+
+const mgData = {
+  high: [
+    { name: 'Performance Expectancy', est: 0.304, sig: true },
+    { name: 'Social Influence',       est: 0.080, sig: true },
+    { name: 'Trust',                  est: 0.083, sig: true },
+    { name: 'Sustainability Awareness',est: 0.061, sig: true },
+    { name: 'Hedonic Motivation',     est: 0.117, sig: true },
+    { name: 'MaaS Experience',        est: 0.193, sig: true },
+    { name: 'Effort Expectancy',      est: 0.010, sig: false },
+  ],
+  med: [
+    { name: 'Performance Expectancy', est: 0.403, sig: true },
+    { name: 'Social Influence',       est: 0.128, sig: true },
+    { name: 'Trust',                  est: 0.171, sig: true },
+    { name: 'Sustainability Awareness',est: 0.070, sig: true },
+    { name: 'Hedonic Motivation',     est: -0.044, sig: false },
+    { name: 'MaaS Experience',        est: 0.106, sig: false },
+    { name: 'Effort Expectancy',      est: -0.024, sig: false },
+  ],
+  low: [
+    { name: 'Performance Expectancy', est: 0.201, sig: true },
+    { name: 'Social Influence',       est: 0.287, sig: true },
+    { name: 'Trust',                  est: 0.197, sig: true },
+    { name: 'Sustainability Awareness',est: 0.001, sig: false },
+    { name: 'Hedonic Motivation',     est: -0.010, sig: false },
+    { name: 'MaaS Experience',        est: 0.159, sig: true },
+    { name: 'Effort Expectancy',      est: 0.001, sig: false },
+  ]
+};
+
+const cities = [
+  { name: 'Ghent',        country: 'Belgium',      pop: '0.26M', gdp: '€47,300', gini: '0.249', n: 195,  impress: 'High',   cls: 'cc-high' },
+  { name: 'Hong Kong',    country: 'China (SAR)',   pop: '7.5M',  gdp: '€45,064', gini: '0.540', n: 400,  impress: 'High',   cls: 'cc-high' },
+  { name: 'Lisbon',       country: 'Portugal',      pop: '0.55M', gdp: '€30,500', gini: '0.340', n: 865,  impress: 'High',   cls: 'cc-high' },
+  { name: 'Bogotá',       country: 'Colombia',      pop: '8.0M',  gdp: '€10,526', gini: '0.530', n: 497,  impress: 'Medium', cls: 'cc-mid'  },
+  { name: 'Porto Alegre', country: 'Brazil',        pop: '1.5M',  gdp: '€17,628', gini: '0.490', n: 317,  impress: 'Medium', cls: 'cc-mid'  },
+  { name: 'Santiago',     country: 'Chile',         pop: '7.0M',  gdp: '€17,800', gini: '0.440', n: 281,  impress: 'Medium', cls: 'cc-mid'  },
+  { name: 'Valencia',     country: 'Spain',         pop: '0.8M',  gdp: '€24,473', gini: '0.350', n: 300,  impress: 'Medium', cls: 'cc-mid'  },
+  { name: 'Barranquilla', country: 'Colombia',      pop: '1.3M',  gdp: '€6,600',  gini: '0.460', n: 317,  impress: 'Low',    cls: 'cc-low'  },
+  { name: 'Cairo',        country: 'Egypt',         pop: '22.0M', gdp: '€3,951',  gini: '0.315', n: 166,  impress: 'Low',    cls: 'cc-low'  },
+  { name: 'Manila',       country: 'Philippines',   pop: '1.8M',  gdp: '€10,100', gini: '0.420', n: 490,  impress: 'Low',    cls: 'cc-low'  },
+];
+
+const hypotheses = [
+  { code: 'H1',   text: 'Not all UTAUT2 constructs influence MaaS adoption intent',                        verdict: 'partial', vl: 'Partially endorsed' },
+  { code: 'H1a',  text: 'Performance Expectancy positively affects MaaS intention',                        verdict: 'endorsed', vl: 'Endorsed' },
+  { code: 'H1b',  text: 'Effort Expectancy positively affects MaaS intention',                             verdict: 'rejected', vl: 'Rejected' },
+  { code: 'H1c',  text: 'Social Influence positively affects MaaS intention',                              verdict: 'endorsed', vl: 'Endorsed' },
+  { code: 'H1d',  text: 'Hedonic Motivation positively affects MaaS intention',                            verdict: 'rejected', vl: 'Rejected' },
+  { code: 'H1e',  text: 'Prior experience with mobility apps increases MaaS intention',                    verdict: 'endorsed', vl: 'Endorsed' },
+  { code: 'H2',   text: 'Sustainability Awareness positively and significantly affects MaaS intention',    verdict: 'endorsed', vl: 'Endorsed' },
+  { code: 'H3',   text: 'Trust in digital mobility positively and significantly affects MaaS intention',   verdict: 'endorsed', vl: 'Endorsed' },
+  { code: 'H4',   text: 'Car owners are less likely to use MaaS',                                          verdict: 'endorsed', vl: 'Endorsed' },
+  { code: 'H5',   text: 'Users more satisfied with their commute are less likely to use MaaS',             verdict: 'endorsed', vl: 'Endorsed' },
+  { code: 'H6',   text: 'Higher transport system development = higher MaaS adoption intent',               verdict: 'rejected', vl: 'Rejected ✗' },
+  { code: 'H7',   text: 'MaaS adoption intent varies based on the city\'s transport system context',       verdict: 'endorsed', vl: 'Endorsed' },
+];
+
+// ===== RENDER =====
+function renderCoeffChart() {
+  const el = document.getElementById('coeffChart');
+  const max = 0.35;
+  el.innerHTML = coeffData.map(d => {
+    const pct = Math.abs(d.est) / max * 100;
+    const rej = !d.sig ? ' rejected' : '';
+    const label = d.neg
+      ? `<span style="color:var(--crimson-lt);margin-right:0.3rem">▼</span>${d.name}`
+      : d.name;
+    return `
+      <div class="coeff-row">
+        <div class="coeff-label">${d.rejected ? '<span style="text-decoration:line-through;opacity:0.4">' + d.name + '</span>' : label}</div>
+        <div class="coeff-track">
+          <div class="coeff-fill ${d.cls}${rej}" data-pct="${pct}">
+            <span class="coeff-val">${d.est > 0 ? '+' : ''}${d.est.toFixed(3)}</span>
+          </div>
+        </div>
+        <div class="coeff-sig">${d.sig ? 'p' + d.p : 'n.s.'}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function animateCoeff() {
+  document.querySelectorAll('.coeff-fill').forEach(b => {
+    b.style.width = b.dataset.pct + '%';
+  });
+}
+
+function renderMgBars(group) {
+  const data = mgData[group];
+  const max = 0.45;
+  const colors = { high: '#2A9E7A', med: '#D4871A', low: '#CF3F3F' };
+  const col = colors[group];
+  const el = document.getElementById(`mg-${group}-bars`);
+  el.innerHTML = data.map(d => {
+    const pct = Math.abs(d.est) / max * 100;
+    const nsClass = d.sig ? '' : ' mgb-ns';
+    return `
+      <div class="mgb-row">
+        <div class="mgb-name">${d.name}</div>
+        <div class="mgb-track">
+          <div class="mgb-fill${nsClass}" style="width:${pct}%;background:${d.sig ? `linear-gradient(90deg,${col}99,${col})` : '#444'}">
+            <span class="mgb-val">${d.est > 0 ? '+' : ''}${d.est.toFixed(3)}${d.sig ? '' : ' n.s.'}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderCities() {
+  const el = document.getElementById('citiesGrid');
+  const badgeCls = { High: 'badge-high', Medium: 'badge-mid', Low: 'badge-low' };
+  el.innerHTML = cities.map(c => `
+    <div class="city-card ${c.cls}">
+      <div class="cc-country">${c.country}</div>
+      <div class="cc-name">${c.name}</div>
+      <div class="cc-row"><span class="cc-key">IMPReSS</span><span class="cc-badge ${badgeCls[c.impress]}">${c.impress}</span></div>
+      <div class="cc-row"><span class="cc-key">Population</span><span class="cc-val">${c.pop}</span></div>
+      <div class="cc-row"><span class="cc-key">GDP per capita</span><span class="cc-val">${c.gdp}</span></div>
+      <div class="cc-row"><span class="cc-key">GINI coefficient</span><span class="cc-val">${c.gini}</span></div>
+      <div class="cc-row"><span class="cc-key">Survey responses</span><span class="cc-val">${c.n}</span></div>
+    </div>
+  `).join('');
+}
+
+function renderHypotheses() {
+  const el = document.getElementById('hypGrid');
+  const vc = { endorsed: 'v-endorsed', partial: 'v-partial', rejected: 'v-rejected' };
+  el.innerHTML = hypotheses.map(h => `
+    <div class="hyp-card">
+      <span class="hyp-verdict ${vc[h.verdict]}">${h.vl}</span>
+      <div>
+        <div class="hyp-label">${h.code}</div>
+        <div class="hyp-text">${h.text}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// MG tabs
+document.querySelectorAll('.mg-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mg-tab').forEach(t => { t.classList.remove('on'); t.setAttribute('aria-selected','false'); });
+    document.querySelectorAll('.mg-panel').forEach(p => p.classList.remove('on'));
+    btn.classList.add('on'); btn.setAttribute('aria-selected','true');
+    document.getElementById('mgpanel-' + btn.dataset.mg).classList.add('on');
+  });
+});
+
+// INTERSECTION OBSERVERS
+const ioCoeff = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { setTimeout(animateCoeff, 200); ioCoeff.unobserve(e.target); }
+  });
+}, { threshold: 0.2 });
+
+const ioCommute = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      document.querySelectorAll('.commute-fill').forEach(f => {
+        f.style.width = f.dataset.pct + '%';
+      });
+      ioCommute.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+const ioFinding = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.12 });
+
+// INIT
+renderCoeffChart();
+renderMgBars('high');
+renderMgBars('med');
+renderMgBars('low');
+renderCities();
+renderHypotheses();
+
+ioCoeff.observe(document.getElementById('coeffChart'));
+ioCommute.observe(document.getElementById('commuteChart'));
+document.querySelectorAll('.finding').forEach(el => ioFinding.observe(el));
+</script>
+</body>
+</html>
